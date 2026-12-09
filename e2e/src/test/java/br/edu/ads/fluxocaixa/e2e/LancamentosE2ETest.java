@@ -1,10 +1,12 @@
 package br.edu.ads.fluxocaixa.e2e;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.StaleElementReferenceException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -110,5 +112,49 @@ class LancamentosE2ETest extends BaseE2ETest {
                 .replace('\u00a0', ' ');
 
         assertThat(saldoExibido).isEqualTo("R$ 100,00");
+    }
+
+    @Test
+    void deveFiltrarPorTipoEPeriodoELimpar() {
+        LocalDate dia = ApiE2E.hoje().minusDays(2);
+
+        ApiE2E.criarLancamento("Receita do período", "100.00", "ENTRADA", "SALARIO", dia);
+        ApiE2E.criarLancamento("Despesa antiga", "10.00", "SAIDA", "ALIMENTACAO", dia.minusDays(1));
+        ApiE2E.criarLancamento("Despesa do período", "20.00", "SAIDA", "ALIMENTACAO", dia);
+        ApiE2E.criarLancamento("Despesa recente", "5.00", "SAIDA", "ALIMENTACAO", dia.plusDays(1));
+        driver.navigate().refresh();
+
+        PaginaLancamentos pagina = new PaginaLancamentos();
+        var listaCompleta = List.of(
+                "Despesa recente", "Despesa do período", "Receita do período", "Despesa antiga"
+        );
+        conferirListaESaldo(listaCompleta, "R$ 65,00");
+
+        pagina.filtrarPorTipo("SAIDA");
+        conferirListaESaldo(
+                List.of("Despesa recente", "Despesa do período", "Despesa antiga"),
+                "R$ 65,00"
+        );
+
+        pagina.filtrarPorPeriodo(dia, dia);
+        conferirListaESaldo(List.of("Despesa do período"), "R$ 80,00");
+
+        pagina.limparFiltros();
+        conferirListaESaldo(listaCompleta, "R$ 65,00");
+    }
+
+    private void conferirListaESaldo(List<String> descricoesEsperadas, String saldoEsperado) {
+        By descricoes = By.cssSelector("[data-testid='linha-lancamento'] td:nth-child(2)");
+        By saldo = By.cssSelector("[data-testid='valor-saldo']");
+
+        esperar().ignoring(StaleElementReferenceException.class).until(navegador ->
+                navegador.findElements(descricoes).stream()
+                        .map(elemento -> elemento.getText())
+                        .toList()
+                        .equals(descricoesEsperadas)
+                        && navegador.findElement(saldo).getText()
+                        .replace('\u00a0', ' ')
+                        .equals(saldoEsperado)
+        );
     }
 }

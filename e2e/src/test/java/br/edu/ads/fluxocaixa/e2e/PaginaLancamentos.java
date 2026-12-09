@@ -11,6 +11,8 @@ class PaginaLancamentos {
 
     private static final By FORMULARIO =
             By.cssSelector("form[aria-label='Novo lançamento']");
+    private static final By FILTROS =
+            By.cssSelector("form[aria-label='Filtros']");
 
     void registrarLancamento(
             String descricao, String valor, String tipo, String categoria, LocalDate data
@@ -33,5 +35,26 @@ class PaginaLancamentos {
         ).getDomAttribute("for");
 
         return formulario.findElement(By.id(id));
+    }
+
+    void filtrarPorTipo(String tipo) {
+        new Select(campo(formularioDeFiltros(), "Filtrar por tipo")).selectByValue(tipo);
+    }
+
+    void filtrarPorPeriodo(LocalDate inicio, LocalDate fim) {
+        WebElement formulario = formularioDeFiltros();
+        BaseE2ETest.preencherData(campo(formulario, "Data inicial"), inicio.toString());
+        BaseE2ETest.preencherData(campo(formulario, "Data final"), fim.toString());
+    }
+
+    void limparFiltros() {
+        formularioDeFiltros().findElement(
+                By.xpath(".//button[normalize-space()='Limpar filtros']")
+        ).click();
+    }
+
+    private WebElement formularioDeFiltros() {
+        return BaseE2ETest.esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(FILTROS));
     }
 }

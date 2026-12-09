@@ -76,4 +76,39 @@ class LancamentosE2ETest extends BaseE2ETest {
 
         assertThat(saldoExibido).isEqualTo("R$ 74,50");
     }
+
+    @Test
+    void deveRecusarSaidaSemSaldo() {
+        LocalDate data = ApiE2E.hoje().minusDays(1);
+        ApiE2E.criarLancamento("Saldo inicial", "100.00", "ENTRADA", "SALARIO", data);
+        driver.navigate().refresh();
+
+        new PaginaLancamentos().registrarLancamento(
+                "Saída acima do saldo", "100,01", "SAIDA", "ALIMENTACAO", data
+        );
+
+        By alerta = By.cssSelector("form[aria-label='Novo lançamento'] [role='alert']");
+        String erro = esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(alerta))
+                .getText();
+
+        assertThat(erro).isEqualTo("A operação deixaria o saldo negativo.");
+
+        driver.navigate().refresh();
+
+        By linhas = By.cssSelector("[data-testid='linha-lancamento']");
+        var lancamentos = esperar()
+                .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(linhas));
+
+        assertThat(lancamentos).hasSize(1);
+        assertThat(lancamentos.getFirst().getText()).contains("Saldo inicial");
+
+        By saldo = By.cssSelector("[data-testid='valor-saldo']");
+        String saldoExibido = esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(saldo))
+                .getText()
+                .replace('\u00a0', ' ');
+
+        assertThat(saldoExibido).isEqualTo("R$ 100,00");
+    }
 }

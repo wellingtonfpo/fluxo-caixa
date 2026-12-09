@@ -27,6 +27,11 @@ public final class LancamentoFixtures {
                 tipo, Categoria.SALARIO, DATA, CRIADO_EM);
     }
 
+    public static LancamentoRequest requestSaida(String valor, LocalDate data) {
+        return new LancamentoRequest("Conta de luz", new BigDecimal(valor),
+                TipoLancamento.SAIDA, Categoria.MORADIA, data);
+    }
+
     public static Lancamento lancamentoComId(Long id) throws ReflectiveOperationException {
         Lancamento lancamento = lancamento(TipoLancamento.ENTRADA);
         // Representa uma entidade existente, sem depender do JPA ou de banco.

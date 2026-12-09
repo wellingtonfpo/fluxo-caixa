@@ -2,6 +2,7 @@ package br.edu.ads.fluxocaixa.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -42,6 +43,7 @@ import br.edu.ads.fluxocaixa.domain.Lancamento;
 import br.edu.ads.fluxocaixa.domain.TipoLancamento;
 import br.edu.ads.fluxocaixa.dto.LancamentoRequest;
 import br.edu.ads.fluxocaixa.dto.FiltroLancamentos;
+import br.edu.ads.fluxocaixa.dto.ErroResponse.ErroCampo;
 import br.edu.ads.fluxocaixa.exception.DadosInvalidosException;
 import br.edu.ads.fluxocaixa.exception.LancamentoFechadoException;
 import br.edu.ads.fluxocaixa.exception.LancamentoNaoEncontradoException;
@@ -73,6 +75,12 @@ class LancamentoServiceTest {
     private void configurarSomas(String entradas, String saidas) {
         when(repository.somarPorTipo(TipoLancamento.ENTRADA)).thenReturn(new BigDecimal(entradas));
         when(repository.somarPorTipo(TipoLancamento.SAIDA)).thenReturn(new BigDecimal(saidas));
+    }
+
+    private void verificarErroDeData(DadosInvalidosException erro, String mensagemEsperada) {
+        assertThat(erro.getMessage()).isEqualTo("Dados inválidos.");
+        assertThat(erro.getErros()).extracting(ErroCampo::campo, ErroCampo::mensagem)
+                .containsExactly(tuple("data", mensagemEsperada));
     }
 
     private Lancamento configurarExistente(TipoLancamento tipo, String valor, LocalDate data)
@@ -297,11 +305,13 @@ class LancamentoServiceTest {
         }
 
         @ParameterizedTest(name = "{0}: nova data={1}, permitida={2}")
-        @CsvSource({"hoje, 2026-12-08, true", "ontem, 2026-12-07, true",
-                "amanha, 2026-12-09, false", "antes do minimo, 1999-12-31, false",
-                "minimo permitido, 2000-01-01, true"})
+        @CsvSource({"hoje, 2026-12-08, true,", "ontem, 2026-12-07, true,",
+                "amanha, 2026-12-09, false, não pode ser futura",
+                "antes do minimo, 1999-12-31, false, não pode ser anterior a 2000-01-01",
+                "minimo permitido, 2000-01-01, true,"})
         @DisplayName("U04 | RF-04 | RN-03/RN-05: nova data independe da janela original")
-        void deveValidarNovaDataDeLancamentoAberto(String cenario, LocalDate novaData, boolean permitida)
+        void deveValidarNovaDataDeLancamentoAberto(String cenario, LocalDate novaData, boolean permitida,
+                String mensagemEsperada)
                 throws ReflectiveOperationException {
             // Arrange
             var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
@@ -319,7 +329,8 @@ class LancamentoServiceTest {
             } else {
                 // Act / Assert
                 assertThatThrownBy(() -> service.atualizar(7L, request))
-                        .isInstanceOf(DadosInvalidosException.class);
+                        .isInstanceOfSatisfying(DadosInvalidosException.class,
+                                erro -> verificarErroDeData(erro, mensagemEsperada));
                 verify(repository, never()).save(any(Lancamento.class));
                 verificarSomenteBuscaSemSaldo();
             }
@@ -561,14 +572,15 @@ class LancamentoServiceTest {
 
         @ParameterizedTest(name = "{0}: data={1}, permitida={2}")
         @CsvSource({
-                "hoje, 2026-12-08, true",
-                "ontem, 2026-12-07, true",
-                "amanha, 2026-12-09, false",
-                "antes do minimo, 1999-12-31, false",
-                "minimo permitido, 2000-01-01, true"
+                "hoje, 2026-12-08, true,",
+                "ontem, 2026-12-07, true,",
+                "amanha, 2026-12-09, false, não pode ser futura",
+                "antes do minimo, 1999-12-31, false, não pode ser anterior a 2000-01-01",
+                "minimo permitido, 2000-01-01, true,"
         })
         @DisplayName("C02 | RF-01 | RN-03 e modelo: respeita limites de data em Sao Paulo")
-        void deveValidarLimitesDaDataNoFusoDeSaoPaulo(String cenario, LocalDate data, boolean permitida) {
+        void deveValidarLimitesDaDataNoFusoDeSaoPaulo(String cenario, LocalDate data, boolean permitida,
+                String mensagemEsperada) {
             // Arrange
             var base = LancamentoFixtures.requestValido();
             var request = new LancamentoRequest(base.descricao(), base.valor(), base.tipo(), base.categoria(), data);
@@ -585,7 +597,9 @@ class LancamentoServiceTest {
                 assertThat(resultado).isSameAs(captor.getValue());
             } else {
                 // Act / Assert
-                assertThatThrownBy(() -> service.criar(request)).isInstanceOf(DadosInvalidosException.class);
+                assertThatThrownBy(() -> service.criar(request))
+                        .isInstanceOfSatisfying(DadosInvalidosException.class,
+                                erro -> verificarErroDeData(erro, mensagemEsperada));
                 verify(repository, never()).save(any(Lancamento.class));
                 verifyNoInteractions(repository);
             }
@@ -641,7 +655,9 @@ class LancamentoServiceTest {
             var request = LancamentoFixtures.requestSaida("100.01", LocalDate.of(2026, 12, 9));
 
             // Act / Assert
-            assertThatThrownBy(() -> service.criar(request)).isInstanceOf(DadosInvalidosException.class);
+            assertThatThrownBy(() -> service.criar(request))
+                    .isInstanceOfSatisfying(DadosInvalidosException.class,
+                            erro -> verificarErroDeData(erro, "não pode ser futura"));
             verify(repository, never()).somarPorTipo(any(TipoLancamento.class));
             verify(repository, never()).save(any(Lancamento.class));
             verifyNoInteractions(repository);

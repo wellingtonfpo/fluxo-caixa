@@ -147,4 +147,4 @@ Os dois experimentos foram detectados por testes unitários (T5). Ambas as muta�
 
 ## 7. Uso de IA
 
-*(Consolidação: Davy.)* Claude foi usado como ferramenta de apoio nos testes e o resultado foi validado rodando a suíte e que os erros encontrados foram corrigidos.
+Claude foi usado como ferramenta de apoio nos testes e o resultado foi validado rodando a suíte e que os erros encontrados foram corrigidos.

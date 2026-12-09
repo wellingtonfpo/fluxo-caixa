@@ -168,6 +168,27 @@ class LancamentosE2ETest extends BaseE2ETest {
         conferirListaESaldo(List.of("Receita mantida"), "R$ 75,00");
     }
 
+    @Test
+    void deveBloquearAcoesDeLancamentoFechado() {
+        LocalDate data = ApiE2E.hoje().minusDays(31);
+        String descricao = "Receita fechada";
+
+        ApiE2E.criarLancamento(descricao, "50.00", "ENTRADA", "SALARIO", data);
+        driver.navigate().refresh();
+
+        PaginaLancamentos pagina = new PaginaLancamentos();
+
+        for (String acao : List.of("Editar", "Excluir")) {
+            WebElement botao = pagina.botaoDaLinha(acao, descricao);
+
+            assertThat(botao.isEnabled())
+                    .as("Botão %s do lançamento fechado", acao)
+                    .isFalse();
+            assertThat(botao.getDomAttribute("title"))
+                    .contains("mais de 30 dias");
+        }
+    }
+
     private void conferirListaESaldo(List<String> descricoesEsperadas, String saldoEsperado) {
         By descricoes = By.cssSelector("[data-testid='linha-lancamento'] td:nth-child(2)");
         By saldo = By.cssSelector("[data-testid='valor-saldo']");

@@ -88,4 +88,11 @@ class PaginaLancamentos {
 
         return formulario.findElement(By.id(id));
     }
+
+    WebElement botaoDaLinha(String acao, String descricao) {
+        By localizador = By.cssSelector("button[aria-label='" + acao + " " + descricao + "']");
+
+        return BaseE2ETest.esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(localizador));
+    }
 }

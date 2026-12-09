@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
@@ -23,18 +24,27 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import br.edu.ads.fluxocaixa.domain.Categoria;
 import br.edu.ads.fluxocaixa.domain.Lancamento;
 import br.edu.ads.fluxocaixa.domain.TipoLancamento;
+import br.edu.ads.fluxocaixa.dto.FiltroLancamentos;
 import br.edu.ads.fluxocaixa.dto.LancamentoRequest;
 import br.edu.ads.fluxocaixa.dto.ResumoResponse;
 import br.edu.ads.fluxocaixa.dto.ResumoResponse.TotalCategoria;
 import br.edu.ads.fluxocaixa.exception.DadosInvalidosException;
 import br.edu.ads.fluxocaixa.exception.LancamentoFechadoException;
+import br.edu.ads.fluxocaixa.exception.LancamentoNaoEncontradoException;
+import br.edu.ads.fluxocaixa.exception.RequisicaoInvalidaException;
 import br.edu.ads.fluxocaixa.exception.SaldoInsuficienteException;
 import br.edu.ads.fluxocaixa.repository.LancamentoRepository;
 import br.edu.ads.fluxocaixa.repository.TotalPorCategoriaETipo;
@@ -218,5 +228,107 @@ class LancamentoServiceTest {
 
         BigDecimal zero = new BigDecimal("0.00");
         assertThat(resumo).isEqualTo(new ResumoResponse(zero, zero, zero, List.of()));
+    }
+
+    @Test
+    @DisplayName("RF-01: salva a descrição aparada, o valor com 2 casas e o criadoEm do Clock")
+    void deveSalvarDadosNormalizados_quandoCriarLancamento() {
+        saldoAtualDe("0.00", "0.00");
+        saveDevolveOProprioArgumento();
+        LancamentoRequest request = umLancamento().entrada().comDescricao("  Mercado  ")
+                .comValor("10.5").naData(HOJE).build();
+
+        service.criar(request);
+
+        ArgumentCaptor<Lancamento> salvo = ArgumentCaptor.forClass(Lancamento.class);
+        verify(repository).save(salvo.capture());
+        assertThat(salvo.getValue())
+                .extracting(Lancamento::getDescricao, Lancamento::getValor, Lancamento::getCriadoEm)
+                .containsExactly("Mercado", new BigDecimal("10.50"), Instant.now(CLOCK));
+    }
+
+    @Test
+    @DisplayName("RF-03: buscar id inexistente lança LancamentoNaoEncontradoException")
+    void deveLancarNaoEncontrado_quandoBuscarIdInexistente() {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.buscar(99L)).isInstanceOf(LancamentoNaoEncontradoException.class);
+    }
+
+    @Test
+    @DisplayName("RF-04: atualizar id inexistente lança LancamentoNaoEncontradoException e não salva")
+    void deveLancarNaoEncontrado_quandoAtualizarIdInexistente() {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+        LancamentoRequest edicao = umLancamento().naData(HOJE).build();
+
+        assertThatThrownBy(() -> service.atualizar(99L, edicao))
+                .isInstanceOf(LancamentoNaoEncontradoException.class);
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("RN-05: lançamento com 31 dias está fechado e não pode ser excluído")
+    void deveRecusarExclusao_quandoLancamentoTem31Dias() {
+        Lancamento existente = umLancamentoSalvo().comId(1L).saida("10.00").naData(HOJE.minusDays(31)).build();
+        when(repository.findById(1L)).thenReturn(Optional.of(existente));
+
+        assertThatThrownBy(() -> service.excluir(1L)).isInstanceOf(LancamentoFechadoException.class);
+        verify(repository, never()).delete(any(Lancamento.class));
+    }
+
+    @Test
+    @DisplayName("RN-05: com lançamento fechado e data futura ao mesmo tempo, vale LANCAMENTO_FECHADO")
+    void deveLancarLancamentoFechado_quandoTambemHaDataFutura() {
+        Lancamento existente = umLancamentoSalvo().comId(1L).entrada("100.00").naData(HOJE.minusDays(31)).build();
+        when(repository.findById(1L)).thenReturn(Optional.of(existente));
+        LancamentoRequest edicao = umLancamento().entrada().naData(HOJE.plusDays(1)).build();
+
+        assertThatThrownBy(() -> service.atualizar(1L, edicao)).isInstanceOf(LancamentoFechadoException.class);
+    }
+
+    @Test
+    @DisplayName("RN-05: a janela vale para a data antiga; a nova data só precisa respeitar RN-03")
+    void devePermitirNovaDataAntiga_quandoLancamentoExistenteEstaAberto() {
+        Lancamento existente = umLancamentoSalvo().comId(1L).entrada("100.00").naData(HOJE.minusDays(5)).build();
+        when(repository.findById(1L)).thenReturn(Optional.of(existente));
+        saldoAtualDe("100.00", "0.00");
+        saveDevolveOProprioArgumento();
+        LancamentoRequest edicao = umLancamento().entrada().comValor("100.00").naData(HOJE.minusDays(60)).build();
+
+        service.atualizar(1L, edicao);
+
+        ArgumentCaptor<Lancamento> salvo = ArgumentCaptor.forClass(Lancamento.class);
+        verify(repository).save(salvo.capture());
+        assertThat(salvo.getValue().getData()).isEqualTo(HOJE.minusDays(60));
+    }
+
+    @Test
+    @DisplayName("RN-07: listagem sem page e size usa página 0, tamanho 10 e ordem por data e id decrescentes")
+    @SuppressWarnings("unchecked")
+    void deveUsarPaginacaoEOrdemPadrao_quandoListarSemParametros() {
+        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(Page.empty());
+
+        service.listar(FiltroLancamentos.vazio(), null, null);
+
+        ArgumentCaptor<Pageable> pageable = ArgumentCaptor.forClass(Pageable.class);
+        verify(repository).findAll(any(Specification.class), pageable.capture());
+        assertThat(pageable.getValue()).isEqualTo(
+                PageRequest.of(0, 10, Sort.by(Sort.Order.desc("data"), Sort.Order.desc("id"))));
+    }
+
+    @ParameterizedTest(name = "tamanho de página {0} é recusado")
+    @ValueSource(ints = { 0, 51 })
+    @DisplayName("RN-07: tamanho de página fora de 1 a 50 é recusado")
+    void deveRecusarListagem_quandoTamanhoForaDoLimite(int tamanho) {
+        assertThatThrownBy(() -> service.listar(FiltroLancamentos.vazio(), 0, tamanho))
+                .isInstanceOf(RequisicaoInvalidaException.class);
+    }
+
+    @Test
+    @DisplayName("RF-02: listagem com dataInicio posterior a dataFim é recusada")
+    void deveRecusarListagem_quandoDataInicioPosteriorADataFim() {
+        FiltroLancamentos filtro = new FiltroLancamentos(null, null, HOJE, HOJE.minusDays(1));
+
+        assertThatThrownBy(() -> service.listar(filtro, 0, 10)).isInstanceOf(RequisicaoInvalidaException.class);
     }
 }

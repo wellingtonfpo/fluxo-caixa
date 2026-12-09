@@ -12,14 +12,16 @@ class PaginaLancamentos {
     private static final By FORMULARIO =
             By.cssSelector("form[aria-label='Novo lançamento']");
 
-    void registrarEntrada(String descricao, String valor, LocalDate data) {
+    void registrarLancamento(
+            String descricao, String valor, String tipo, String categoria, LocalDate data
+    ) {
         WebElement formulario = BaseE2ETest.esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(FORMULARIO));
 
         campo(formulario, "Descrição").sendKeys(descricao);
         campo(formulario, "Valor (R$)").sendKeys(valor);
-        new Select(campo(formulario, "Tipo")).selectByValue("ENTRADA");
-        new Select(campo(formulario, "Categoria")).selectByValue("SALARIO");
+        new Select(campo(formulario, "Tipo")).selectByValue(tipo);
+        new Select(campo(formulario, "Categoria")).selectByValue(categoria);
         BaseE2ETest.preencherData(campo(formulario, "Data"), data.toString());
 
         formulario.findElement(By.cssSelector("button[type='submit']")).click();

@@ -1,5 +1,7 @@
 package br.edu.ads.fluxocaixa.e2e;
 
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -20,13 +22,15 @@ class LancamentosE2ETest extends BaseE2ETest {
 
         assertThat(mensagem).isEqualTo("Nenhum lançamento encontrado.");
 
-        new PaginaLancamentos().registrarEntrada(
-                "Salário mensal", "350,50", ApiE2E.hoje().minusDays(1)
+        new PaginaLancamentos().registrarLancamento(
+                "Salário mensal", "350,50", "ENTRADA", "SALARIO",
+                ApiE2E.hoje().minusDays(1)
         );
 
         By descricaoNaTabela = By.xpath(
                 "//table[@aria-label='Lançamentos']//td[normalize-space()='Salário mensal']"
         );
+
         String descricaoExibida = esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(descricaoNaTabela))
                 .getText();
@@ -40,5 +44,36 @@ class LancamentosE2ETest extends BaseE2ETest {
         });
 
         assertThat(saldoExibido).isEqualTo("R$ 350,50");
+    }
+
+    @Test
+    void deveRegistrarSaida() {
+        LocalDate data = ApiE2E.hoje().minusDays(1);
+
+        ApiE2E.criarLancamento("Saldo inicial", "100.00", "ENTRADA", "SALARIO", data);
+        driver.navigate().refresh();
+
+        new PaginaLancamentos().registrarLancamento(
+                "Compra do mês", "25,50", "SAIDA", "ALIMENTACAO", data
+        );
+
+        By linhaDaSaida = By.xpath(
+                "//table[@aria-label='Lançamentos']//tr[td[normalize-space()='Compra do mês']]"
+        );
+
+        String linhaExibida = esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(linhaDaSaida))
+                .getText()
+                .replace('\u00a0', ' ');
+
+        assertThat(linhaExibida).contains("Saída", "-R$ 25,50");
+
+        By saldo = By.cssSelector("[data-testid='valor-saldo']");
+        String saldoExibido = esperar().until(navegador -> {
+            String valor = navegador.findElement(saldo).getText().replace('\u00a0', ' ');
+            return valor.equals("R$ 74,50") ? valor : null;
+        });
+
+        assertThat(saldoExibido).isEqualTo("R$ 74,50");
     }
 }

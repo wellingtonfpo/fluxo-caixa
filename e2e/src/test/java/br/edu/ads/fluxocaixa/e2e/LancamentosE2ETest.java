@@ -2,6 +2,7 @@ package br.edu.ads.fluxocaixa.e2e;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -187,6 +188,37 @@ class LancamentosE2ETest extends BaseE2ETest {
             assertThat(botao.getDomAttribute("title"))
                     .contains("mais de 30 dias");
         }
+    }
+
+    @Test
+    void deveNavegarEntrePaginas() {
+        LocalDate data = ApiE2E.hoje().minusDays(1);
+
+        for (int numero = 1; numero <= 11; numero++) {
+            ApiE2E.criarLancamento("Receita " + numero, "1.00", "ENTRADA", "SALARIO", data);
+        }
+        driver.navigate().refresh();
+
+        PaginaLancamentos pagina = new PaginaLancamentos();
+        List<String> primeiraPagina = IntStream.iterate(11, numero -> numero - 1)
+                .limit(10)
+                .mapToObj(numero -> "Receita " + numero)
+                .toList();
+
+        conferirListaESaldo(primeiraPagina, "R$ 11,00");
+        assertThat(pagina.textoDaPaginacao()).isEqualTo("Página 1 de 2");
+        assertThat(pagina.botaoPaginacaoHabilitado("Anterior")).isFalse();
+
+        pagina.mudarPagina("Próxima");
+
+        conferirListaESaldo(List.of("Receita 1"), "R$ 11,00");
+        assertThat(pagina.textoDaPaginacao()).isEqualTo("Página 2 de 2");
+        assertThat(pagina.botaoPaginacaoHabilitado("Próxima")).isFalse();
+
+        pagina.mudarPagina("Anterior");
+
+        conferirListaESaldo(primeiraPagina, "R$ 11,00");
+        assertThat(pagina.textoDaPaginacao()).isEqualTo("Página 1 de 2");
     }
 
     private void conferirListaESaldo(List<String> descricoesEsperadas, String saldoEsperado) {

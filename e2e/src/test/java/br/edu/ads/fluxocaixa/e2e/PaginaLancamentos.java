@@ -95,4 +95,30 @@ class PaginaLancamentos {
         return BaseE2ETest.esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(localizador));
     }
+
+    void mudarPagina(String rotulo) {
+        BaseE2ETest.esperar()
+                .until(ExpectedConditions.elementToBeClickable(botaoPaginacao(rotulo)))
+                .click();
+    }
+
+    boolean botaoPaginacaoHabilitado(String rotulo) {
+        return BaseE2ETest.esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(botaoPaginacao(rotulo)))
+                .isEnabled();
+    }
+
+    String textoDaPaginacao() {
+        return BaseE2ETest.esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-testid='paginacao-info']")
+                ))
+                .getText();
+    }
+
+    private By botaoPaginacao(String rotulo) {
+        return By.xpath(
+                "//nav[@aria-label='Paginação']//button[normalize-space()='" + rotulo + "']"
+        );
+    }
 }

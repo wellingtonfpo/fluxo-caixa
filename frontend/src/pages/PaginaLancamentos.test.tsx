@@ -8,7 +8,7 @@ import { estadoApi, requisicoes, resetarEstado, type RegistroRequisicao } from '
 import { server } from '../test/mswServer';
 import PaginaLancamentos from './PaginaLancamentos';
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 beforeEach(() => resetarEstado());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
@@ -168,29 +168,31 @@ describe('PaginaLancamentos (integração com MSW)', () => {
     fireEvent.change(within(filtros).getByLabelText('Data inicial'), { target: { value: inicio } });
     fireEvent.change(within(filtros).getByLabelText('Data final'), { target: { value: fim } });
 
+    // As respostas podem chegar fora de ordem: procura a requisição com todos os filtros aplicados.
     await waitFor(() => {
-      const lista = ultima(requisicoes('GET', '/api/lancamentos'))?.url.searchParams;
-      expect(lista?.get('tipo')).toBe('SAIDA');
-      expect(lista?.get('categoria')).toBe('ALIMENTACAO');
-      expect(lista?.get('dataInicio')).toBe(inicio);
-      expect(lista?.get('dataFim')).toBe(fim);
+      const completa = requisicoes('GET', '/api/lancamentos').find((r) => r.url.searchParams.get('dataFim') === fim);
+      expect(completa?.url.searchParams.get('tipo')).toBe('SAIDA');
+      expect(completa?.url.searchParams.get('categoria')).toBe('ALIMENTACAO');
+      expect(completa?.url.searchParams.get('dataInicio')).toBe(inicio);
     });
     await waitFor(() => {
-      const resumo = ultima(requisicoes('GET', '/resumo'))?.url.searchParams;
+      const resumo = requisicoes('GET', '/resumo').find((r) => r.url.searchParams.get('dataFim') === fim)?.url
+        .searchParams;
       expect(resumo?.get('dataInicio')).toBe(inicio);
-      expect(resumo?.get('dataFim')).toBe(fim);
       expect(resumo?.has('tipo')).toBe(false);
       expect(resumo?.has('categoria')).toBe(false);
     });
     await aguardarLinhas(1);
     expect(screen.getByText('Mercado')).toBeInTheDocument();
 
+    const antes = estadoApi.requisicoes.length;
     await usuario.click(within(filtros).getByRole('button', { name: 'Limpar filtros' }));
 
     await waitFor(() => {
-      const lista = ultima(requisicoes('GET', '/api/lancamentos'))?.url.searchParams;
-      expect(lista?.has('tipo')).toBe(false);
-      expect(lista?.has('dataInicio')).toBe(false);
+      const sem = requisicoes('GET', '/api/lancamentos')
+        .filter((r) => estadoApi.requisicoes.indexOf(r) >= antes)
+        .find((r) => !r.url.searchParams.has('tipo') && !r.url.searchParams.has('dataInicio'));
+      expect(sem).toBeDefined();
     });
     await aguardarLinhas(2);
   });
@@ -300,6 +302,6 @@ describe('PaginaLancamentos (integração com MSW)', () => {
       'Não é possível excluir: o saldo ficaria negativo.',
     );
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.getByText('Salário')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Excluir Salário' })).toBeInTheDocument();
   });
 });

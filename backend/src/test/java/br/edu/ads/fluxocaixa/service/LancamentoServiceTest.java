@@ -36,6 +36,7 @@ import br.edu.ads.fluxocaixa.domain.Lancamento;
 import br.edu.ads.fluxocaixa.domain.TipoLancamento;
 import br.edu.ads.fluxocaixa.dto.LancamentoRequest;
 import br.edu.ads.fluxocaixa.exception.DadosInvalidosException;
+import br.edu.ads.fluxocaixa.exception.LancamentoFechadoException;
 import br.edu.ads.fluxocaixa.exception.LancamentoNaoEncontradoException;
 import br.edu.ads.fluxocaixa.exception.SaldoInsuficienteException;
 import br.edu.ads.fluxocaixa.repository.LancamentoRepository;
@@ -64,6 +65,347 @@ class LancamentoServiceTest {
     private void configurarSomas(String entradas, String saidas) {
         when(repository.somarPorTipo(TipoLancamento.ENTRADA)).thenReturn(new BigDecimal(entradas));
         when(repository.somarPorTipo(TipoLancamento.SAIDA)).thenReturn(new BigDecimal(saidas));
+    }
+
+    private Lancamento configurarExistente(TipoLancamento tipo, String valor, LocalDate data)
+            throws ReflectiveOperationException {
+        var existente = LancamentoFixtures.lancamentoExistente(tipo, valor, data);
+        when(repository.findById(7L)).thenReturn(Optional.of(existente));
+        return existente;
+    }
+
+    private void verificarSomenteBuscaSemSaldo() {
+        verify(repository).findById(7L);
+        verify(repository, never()).somarPorTipo(any(TipoLancamento.class));
+        verifyNoMoreInteractions(repository);
+    }
+
+    private void verificarBuscaESomas() {
+        verify(repository).findById(7L);
+        verify(repository).somarPorTipo(TipoLancamento.ENTRADA);
+        verify(repository).somarPorTipo(TipoLancamento.SAIDA);
+    }
+
+    private void verificarAtualizacaoPersistida(Lancamento existente, Lancamento resultado,
+            TipoLancamento tipo, String valor) {
+        verify(repository, times(1)).save(captor.capture());
+        assertThat(captor.getValue()).isSameAs(existente);
+        assertThat(resultado).isSameAs(existente);
+        assertThat(existente.getTipo()).isEqualTo(tipo);
+        assertThat(existente.getValor()).isEqualByComparingTo(valor);
+        assertThat(existente.getValor().scale()).isEqualTo(2);
+        verificarBuscaESomas();
+        verifyNoMoreInteractions(repository);
+    }
+
+    @Nested
+    @DisplayName("Edicao de lancamentos")
+    class Edicao {
+
+        @Test
+        @DisplayName("U01 | RF-04 | RN-01/RN-02: atualiza campos e preserva identidade e criacao")
+        void deveAtualizarCamposNormalizadosPreservandoIdentidadeECriacao() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = new LancamentoRequest("  Conta de luz  ", new BigDecimal("20.5"),
+                    TipoLancamento.SAIDA, Categoria.MORADIA, LocalDate.of(2026, 12, 7));
+            var retorno = LancamentoFixtures.lancamentoComId(7L);
+            configurarSomas("200.00", "0.00");
+            when(repository.save(any(Lancamento.class))).thenReturn(retorno);
+
+            // Act
+            var resultado = service.atualizar(7L, request);
+
+            // Assert
+            verify(repository, times(1)).save(captor.capture());
+            var salvo = captor.getValue();
+            assertThat(salvo).isSameAs(existente);
+            assertThat(salvo.getDescricao()).isEqualTo("Conta de luz");
+            assertThat(salvo.getValor()).isEqualByComparingTo("20.50");
+            assertThat(salvo.getValor().scale()).isEqualTo(2);
+            assertThat(salvo.getTipo()).isEqualTo(TipoLancamento.SAIDA);
+            assertThat(salvo.getCategoria()).isEqualTo(Categoria.MORADIA);
+            assertThat(salvo.getData()).isEqualTo(LocalDate.of(2026, 12, 7));
+            assertThat(salvo.getId()).isEqualTo(7L);
+            assertThat(salvo.getCriadoEm()).isEqualTo(Instant.parse("2026-11-01T12:00:00Z"));
+            assertThat(resultado).isSameAs(retorno).isNotSameAs(salvo);
+            verificarBuscaESomas();
+            verifyNoMoreInteractions(repository);
+        }
+
+        @Test
+        @DisplayName("U02 | RF-04 | RN-03/RN-04/RN-05: inexistencia precede demais regras")
+        void deveRecusarIdInexistenteAntesDeValidarEdicao() {
+            // Arrange
+            when(repository.findById(7L)).thenReturn(Optional.empty());
+            // Uma saida de 100.01 seria inviavel em um saldo de 100.00; nao consultar somas.
+            var request = LancamentoFixtures.requestSaida("100.01", LocalDate.of(2026, 12, 9));
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.atualizar(7L, request))
+                    .isInstanceOf(LancamentoNaoEncontradoException.class);
+            verify(repository, never()).save(any(Lancamento.class));
+            verificarSomenteBuscaSemSaldo();
+        }
+
+        @ParameterizedTest(name = "{0} dias: data original={1}, permitida={2}")
+        @CsvSource({"30, 2026-11-08, true", "31, 2026-11-07, false"})
+        @DisplayName("U03 | RF-04 | RN-05: respeita limite inclusivo de 30 dias")
+        void deveValidarJanelaDeEdicao(int dias, LocalDate dataOriginal, boolean permitida)
+                throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", dataOriginal);
+            var request = LancamentoFixtures.requestEntrada("100.00", LocalDate.of(2026, 12, 8));
+            if (permitida) {
+                configurarSomas("100.00", "0.00");
+                when(repository.save(any(Lancamento.class))).thenAnswer(i -> i.getArgument(0));
+
+                // Act
+                var resultado = service.atualizar(7L, request);
+
+                // Assert
+                verificarAtualizacaoPersistida(existente, resultado, TipoLancamento.ENTRADA, "100.00");
+                assertThat(existente.getData()).isEqualTo(LocalDate.of(2026, 12, 8));
+            } else {
+                // Act / Assert
+                assertThatThrownBy(() -> service.atualizar(7L, request))
+                        .isInstanceOf(LancamentoFechadoException.class);
+                verify(repository, never()).save(any(Lancamento.class));
+                verificarSomenteBuscaSemSaldo();
+            }
+        }
+
+        @ParameterizedTest(name = "{0}: nova data={1}, permitida={2}")
+        @CsvSource({"hoje, 2026-12-08, true", "ontem, 2026-12-07, true",
+                "amanha, 2026-12-09, false", "antes do minimo, 1999-12-31, false",
+                "minimo permitido, 2000-01-01, true"})
+        @DisplayName("U04 | RF-04 | RN-03/RN-05: nova data independe da janela original")
+        void deveValidarNovaDataDeLancamentoAberto(String cenario, LocalDate novaData, boolean permitida)
+                throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = LancamentoFixtures.requestEntrada("100.00", novaData);
+            if (permitida) {
+                configurarSomas("100.00", "0.00");
+                when(repository.save(any(Lancamento.class))).thenAnswer(i -> i.getArgument(0));
+
+                // Act
+                var resultado = service.atualizar(7L, request);
+
+                // Assert
+                verificarAtualizacaoPersistida(existente, resultado, TipoLancamento.ENTRADA, "100.00");
+                assertThat(existente.getData()).isEqualTo(novaData);
+            } else {
+                // Act / Assert
+                assertThatThrownBy(() -> service.atualizar(7L, request))
+                        .isInstanceOf(DadosInvalidosException.class);
+                verify(repository, never()).save(any(Lancamento.class));
+                verificarSomenteBuscaSemSaldo();
+            }
+        }
+
+        @Test
+        @DisplayName("U05 | RF-04 | RN-03/RN-04/RN-05: fechamento precede data e saldo")
+        void deveRecusarEdicaoFechadaAntesDeDataFuturaESaldo() throws ReflectiveOperationException {
+            // Arrange
+            configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 11, 7));
+            // Com entradas de 100.00 e nenhuma saida, a troca por saida seria inviavel.
+            var request = LancamentoFixtures.requestSaida("100.01", LocalDate.of(2026, 12, 9));
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.atualizar(7L, request)).isInstanceOf(LancamentoFechadoException.class);
+            verify(repository, never()).save(any(Lancamento.class));
+            verificarSomenteBuscaSemSaldo();
+        }
+
+        @Test
+        @DisplayName("U06 | RF-04 | RN-04: permite reduzir entrada ate saldo zero")
+        void devePermitirReducaoDeEntradaAteSaldoZero() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = LancamentoFixtures.requestEntrada("60.00", LocalDate.of(2026, 12, 8));
+            configurarSomas("100.00", "60.00");
+            when(repository.save(any(Lancamento.class))).thenAnswer(i -> i.getArgument(0));
+
+            // Act
+            var resultado = service.atualizar(7L, request);
+
+            // Assert
+            verificarAtualizacaoPersistida(existente, resultado, TipoLancamento.ENTRADA, "60.00");
+        }
+
+        @Test
+        @DisplayName("U07 | RF-04 | RN-04: recusa reducao de entrada com saldo negativo")
+        void deveRecusarReducaoDeEntradaComSaldoNegativo() throws ReflectiveOperationException {
+            // Arrange
+            configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = LancamentoFixtures.requestEntrada("59.99", LocalDate.of(2026, 12, 8));
+            configurarSomas("100.00", "60.00");
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.atualizar(7L, request)).isInstanceOf(SaldoInsuficienteException.class);
+            // A entidade pode ter sido alterada em memoria; rollback pertence aos testes T4.
+            verify(repository, never()).save(any(Lancamento.class));
+            verificarBuscaESomas();
+            verifyNoMoreInteractions(repository);
+        }
+
+        @Test
+        @DisplayName("U08 | RF-04 | RN-04: permite trocar entrada por saida no limite zero")
+        void devePermitirTrocaDeEntradaPorSaidaComSaldoZero() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = LancamentoFixtures.requestSaida("100.00", LocalDate.of(2026, 12, 8));
+            configurarSomas("200.00", "0.00");
+            when(repository.save(any(Lancamento.class))).thenAnswer(i -> i.getArgument(0));
+
+            // Act
+            var resultado = service.atualizar(7L, request);
+
+            // Assert
+            verificarAtualizacaoPersistida(existente, resultado, TipoLancamento.SAIDA, "100.00");
+        }
+
+        @Test
+        @DisplayName("U09 | RF-04 | RN-04: recusa troca de entrada por saida com saldo negativo")
+        void deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo() throws ReflectiveOperationException {
+            // Arrange
+            configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            var request = LancamentoFixtures.requestSaida("100.01", LocalDate.of(2026, 12, 8));
+            configurarSomas("200.00", "0.00");
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.atualizar(7L, request)).isInstanceOf(SaldoInsuficienteException.class);
+            verify(repository, never()).save(any(Lancamento.class));
+            verificarBuscaESomas();
+            verifyNoMoreInteractions(repository);
+        }
+
+        @Test
+        @DisplayName("U10 | RF-04 | RN-04: permite trocar saida por entrada")
+        void devePermitirTrocaDeSaidaPorEntrada() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.SAIDA, "40.00", LocalDate.of(2026, 12, 8));
+            var request = new LancamentoRequest("Venda recebida", new BigDecimal("10.00"),
+                    TipoLancamento.ENTRADA, Categoria.VENDAS, LocalDate.of(2026, 12, 7));
+            configurarSomas("100.00", "40.00");
+            when(repository.save(any(Lancamento.class))).thenAnswer(i -> i.getArgument(0));
+
+            // Act
+            var resultado = service.atualizar(7L, request);
+
+            // Assert
+            verificarAtualizacaoPersistida(existente, resultado, TipoLancamento.ENTRADA, "10.00");
+            assertThat(existente.getDescricao()).isEqualTo("Venda recebida");
+            assertThat(existente.getCategoria()).isEqualTo(Categoria.VENDAS);
+            assertThat(existente.getData()).isEqualTo(LocalDate.of(2026, 12, 7));
+            assertThat(existente.getId()).isEqualTo(7L);
+            assertThat(existente.getCriadoEm()).isEqualTo(Instant.parse("2026-11-01T12:00:00Z"));
+        }
+    }
+
+    @Nested
+    @DisplayName("Exclusao de lancamentos")
+    class Exclusao {
+
+        private void verificarExclusao(Lancamento existente) {
+            verify(repository, times(1)).delete(captor.capture());
+            assertThat(captor.getValue()).isSameAs(existente);
+            verify(repository, never()).save(any(Lancamento.class));
+            verificarBuscaESomas();
+            verifyNoMoreInteractions(repository);
+        }
+
+        @Test
+        @DisplayName("D01 | RF-05: recusa identificador inexistente antes de consultar saldo")
+        void deveRecusarExclusaoDeIdInexistente() {
+            // Arrange
+            when(repository.findById(7L)).thenReturn(Optional.empty());
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.excluir(7L)).isInstanceOf(LancamentoNaoEncontradoException.class);
+            verify(repository, never()).delete(any(Lancamento.class));
+            verificarSomenteBuscaSemSaldo();
+        }
+
+        @ParameterizedTest(name = "{0} dias: data original={1}, permitida={2}")
+        @CsvSource({"30, 2026-11-08, true", "31, 2026-11-07, false"})
+        @DisplayName("D02 | RF-05 | RN-05: respeita limite inclusivo de 30 dias")
+        void deveValidarJanelaDeExclusao(int dias, LocalDate dataOriginal, boolean permitida)
+                throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", dataOriginal);
+            if (permitida) {
+                configurarSomas("100.00", "0.00");
+
+                // Act
+                service.excluir(7L);
+
+                // Assert
+                verificarExclusao(existente);
+            } else {
+                // Act / Assert
+                assertThatThrownBy(() -> service.excluir(7L)).isInstanceOf(LancamentoFechadoException.class);
+                verify(repository, never()).delete(any(Lancamento.class));
+                verificarSomenteBuscaSemSaldo();
+            }
+        }
+
+        @Test
+        @DisplayName("D03 | RF-05 | RN-04: permite excluir uma saida")
+        void deveExcluirExatamenteASaidaEncontrada() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.SAIDA, "40.00", LocalDate.of(2026, 12, 8));
+            configurarSomas("100.00", "40.00");
+
+            // Act
+            service.excluir(7L);
+
+            // Assert
+            verificarExclusao(existente);
+        }
+
+        @Test
+        @DisplayName("D04 | RF-05 | RN-04: permite excluir entrada deixando saldo zero")
+        void deveExcluirEntradaQuandoSaldoResultanteForZero() throws ReflectiveOperationException {
+            // Arrange
+            var existente = configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            configurarSomas("100.00", "0.00");
+
+            // Act
+            service.excluir(7L);
+
+            // Assert
+            verificarExclusao(existente);
+        }
+
+        @Test
+        @DisplayName("D05 | RF-05 | RN-04: recusa excluir entrada que sustenta saidas")
+        void deveRecusarExclusaoDeEntradaQueSustentaSaidas() throws ReflectiveOperationException {
+            // Arrange
+            configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 12, 8));
+            configurarSomas("100.00", "0.01");
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.excluir(7L)).isInstanceOf(SaldoInsuficienteException.class);
+            verify(repository, never()).delete(any(Lancamento.class));
+            verificarBuscaESomas();
+            verifyNoMoreInteractions(repository);
+        }
+
+        @Test
+        @DisplayName("D06 | RF-05 | RN-04/RN-05: fechamento precede saldo na exclusao")
+        void deveRecusarExclusaoFechadaAntesDeConsultarSaldo() throws ReflectiveOperationException {
+            // Arrange
+            configurarExistente(TipoLancamento.ENTRADA, "100.00", LocalDate.of(2026, 11, 7));
+            // Com entradas de 100.00 e saidas de 0.01, excluir seria inviavel.
+            // Nao configurar somas: a janela deve impedir qualquer consulta financeira.
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.excluir(7L)).isInstanceOf(LancamentoFechadoException.class);
+            verify(repository, never()).delete(any(Lancamento.class));
+            verificarSomenteBuscaSemSaldo();
+        }
     }
 
     @Nested

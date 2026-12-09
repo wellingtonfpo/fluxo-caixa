@@ -40,4 +40,19 @@ public final class LancamentoFixtures {
         campoId.set(lancamento, id);
         return lancamento;
     }
+
+    public static Lancamento lancamentoExistente(TipoLancamento tipo, String valor, LocalDate data)
+            throws ReflectiveOperationException {
+        var lancamento = new Lancamento("Salario mensal", new BigDecimal(valor), tipo,
+                Categoria.SALARIO, data, Instant.parse("2026-11-01T12:00:00Z"));
+        var campoId = Lancamento.class.getDeclaredField("id");
+        campoId.setAccessible(true);
+        campoId.set(lancamento, 7L);
+        return lancamento;
+    }
+
+    public static LancamentoRequest requestEntrada(String valor, LocalDate data) {
+        return new LancamentoRequest("Salario mensal", new BigDecimal(valor),
+                TipoLancamento.ENTRADA, Categoria.SALARIO, data);
+    }
 }

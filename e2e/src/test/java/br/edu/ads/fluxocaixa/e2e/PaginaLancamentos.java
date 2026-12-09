@@ -67,6 +67,15 @@ class PaginaLancamentos {
         formulario.findElement(By.cssSelector("button[type='submit']")).click();
     }
 
+    DialogoExclusao abrirExclusao(String descricao) {
+        By botaoExcluir = By.cssSelector("button[aria-label='Excluir " + descricao + "']");
+        BaseE2ETest.esperar()
+                .until(ExpectedConditions.elementToBeClickable(botaoExcluir))
+                .click();
+
+        return new DialogoExclusao();
+    }
+
     private WebElement formularioDeFiltros() {
         return BaseE2ETest.esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(FILTROS));

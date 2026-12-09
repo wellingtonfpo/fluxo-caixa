@@ -47,7 +47,6 @@ class LancamentosE2ETest extends BaseE2ETest {
         By linhaDaSaida = By.xpath(
                 "//table[@aria-label='Lançamentos']//tr[td[normalize-space()='Compra do mês']]"
         );
-
         String linhaExibida = esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(linhaDaSaida))
                 .getText()
@@ -137,6 +136,36 @@ class LancamentosE2ETest extends BaseE2ETest {
                 .replace('\u00a0', ' ');
 
         assertThat(linhaExibida).contains("R$ 145,25");
+    }
+
+    @Test
+    void deveExcluirAposConfirmacao() {
+        LocalDate data = ApiE2E.hoje().minusDays(1);
+
+        ApiE2E.criarLancamento("Receita removível", "75.00", "ENTRADA", "SALARIO", data);
+        driver.navigate().refresh();
+        conferirListaESaldo(List.of("Receita removível"), "R$ 75,00");
+
+        new PaginaLancamentos().abrirExclusao("Receita removível").confirmar();
+
+        By mensagemListaVazia = By.xpath(
+                "//p[normalize-space()='Nenhum lançamento encontrado.']"
+        );
+        esperar().until(ExpectedConditions.visibilityOfElementLocated(mensagemListaVazia));
+        conferirListaESaldo(List.of(), "R$ 0,00");
+    }
+
+    @Test
+    void deveManterAoCancelarExclusao() {
+        LocalDate data = ApiE2E.hoje().minusDays(1);
+
+        ApiE2E.criarLancamento("Receita mantida", "75.00", "ENTRADA", "SALARIO", data);
+        driver.navigate().refresh();
+
+        new PaginaLancamentos().abrirExclusao("Receita mantida").cancelar();
+        driver.navigate().refresh();
+
+        conferirListaESaldo(List.of("Receita mantida"), "R$ 75,00");
     }
 
     private void conferirListaESaldo(List<String> descricoesEsperadas, String saldoEsperado) {

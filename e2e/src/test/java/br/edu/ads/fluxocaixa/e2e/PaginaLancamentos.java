@@ -11,6 +11,8 @@ class PaginaLancamentos {
 
     private static final By FORMULARIO =
             By.cssSelector("form[aria-label='Novo lançamento']");
+    private static final By FORMULARIO_EDICAO =
+            By.cssSelector("[role='dialog'] form[aria-label='Editar lançamento']");
     private static final By FILTROS =
             By.cssSelector("form[aria-label='Filtros']");
 
@@ -29,14 +31,6 @@ class PaginaLancamentos {
         formulario.findElement(By.cssSelector("button[type='submit']")).click();
     }
 
-    private WebElement campo(WebElement formulario, String rotulo) {
-        String id = formulario.findElement(
-                By.xpath(".//label[normalize-space()='" + rotulo + "']")
-        ).getDomAttribute("for");
-
-        return formulario.findElement(By.id(id));
-    }
-
     void filtrarPorTipo(String tipo) {
         new Select(campo(formularioDeFiltros(), "Filtrar por tipo")).selectByValue(tipo);
     }
@@ -53,8 +47,36 @@ class PaginaLancamentos {
         ).click();
     }
 
+    void editarLancamento(String descricao, String novaDescricao, String novoValor) {
+        By botaoEditar = By.cssSelector("button[aria-label='Editar " + descricao + "']");
+        BaseE2ETest.esperar()
+                .until(ExpectedConditions.elementToBeClickable(botaoEditar))
+                .click();
+
+        WebElement formulario = BaseE2ETest.esperar()
+                .until(ExpectedConditions.visibilityOfElementLocated(FORMULARIO_EDICAO));
+
+        WebElement campoDescricao = campo(formulario, "Descrição");
+        campoDescricao.clear();
+        campoDescricao.sendKeys(novaDescricao);
+
+        WebElement campoValor = campo(formulario, "Valor (R$)");
+        campoValor.clear();
+        campoValor.sendKeys(novoValor);
+
+        formulario.findElement(By.cssSelector("button[type='submit']")).click();
+    }
+
     private WebElement formularioDeFiltros() {
         return BaseE2ETest.esperar()
                 .until(ExpectedConditions.visibilityOfElementLocated(FILTROS));
+    }
+
+    private WebElement campo(WebElement formulario, String rotulo) {
+        String id = formulario.findElement(
+                By.xpath(".//label[normalize-space()='" + rotulo + "']")
+        ).getDomAttribute("for");
+
+        return formulario.findElement(By.id(id));
     }
 }

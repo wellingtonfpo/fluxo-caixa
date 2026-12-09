@@ -147,4 +147,4 @@ Os dois experimentos foram detectados por testes unitários (T5). Ambas as muta�
 
 ## 7. Uso de IA
 
-*(Consolidação: Davy.)* Contribuição do Emanuel: foi usado o Claude (Anthropic) como ferramenta de apoio nos testes do front-end, para gerar rascunhos dos builders, dos handlers MSW e dos testes T5/T6 e para ajudar a corrigir falhas. O resultado foi validado executando a suíte (`npm run test:coverage`, `tsc --noEmit`, `npm run build` e os experimentos de sabotagem); os erros encontrados nessa execução foram corrigidos.
+*(Consolidação: Davy.)* Claude foi usado como ferramenta de apoio nos testes e o resultado foi validado rodando a suíte e que os erros encontrados foram corrigidos.

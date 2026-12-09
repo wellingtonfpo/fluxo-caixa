@@ -16,6 +16,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Optional;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -30,15 +31,22 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import br.edu.ads.fluxocaixa.domain.Categoria;
 import br.edu.ads.fluxocaixa.domain.Lancamento;
 import br.edu.ads.fluxocaixa.domain.TipoLancamento;
 import br.edu.ads.fluxocaixa.dto.LancamentoRequest;
+import br.edu.ads.fluxocaixa.dto.FiltroLancamentos;
 import br.edu.ads.fluxocaixa.exception.DadosInvalidosException;
 import br.edu.ads.fluxocaixa.exception.LancamentoFechadoException;
 import br.edu.ads.fluxocaixa.exception.LancamentoNaoEncontradoException;
 import br.edu.ads.fluxocaixa.exception.SaldoInsuficienteException;
+import br.edu.ads.fluxocaixa.exception.RequisicaoInvalidaException;
 import br.edu.ads.fluxocaixa.repository.LancamentoRepository;
 import br.edu.ads.fluxocaixa.support.LancamentoFixtures;
 
@@ -96,6 +104,119 @@ class LancamentoServiceTest {
         assertThat(existente.getValor().scale()).isEqualTo(2);
         verificarBuscaESomas();
         verifyNoMoreInteractions(repository);
+    }
+
+    @Nested
+    @DisplayName("Listagem de lancamentos")
+    class Listagem {
+
+        @Captor
+        private ArgumentCaptor<Pageable> pageableCaptor;
+
+        @Captor
+        private ArgumentCaptor<Specification<Lancamento>> specificationCaptor;
+
+        private Page<Lancamento> configurarPagina() {
+            var pagina = new PageImpl<>(List.of(LancamentoFixtures.lancamento(TipoLancamento.ENTRADA)));
+            when(repository.findAll(org.mockito.ArgumentMatchers.<Specification<Lancamento>>any(),
+                    any(Pageable.class))).thenReturn(pagina);
+            return pagina;
+        }
+
+        private Pageable verificarConsultaSemEscrita() {
+            verify(repository).findAll(specificationCaptor.capture(), pageableCaptor.capture());
+            assertThat(specificationCaptor.getValue()).isNotNull();
+            verify(repository, never()).save(any(Lancamento.class));
+            verify(repository, never()).delete(any(Lancamento.class));
+            verifyNoMoreInteractions(repository);
+            return pageableCaptor.getValue();
+        }
+
+        @Test
+        @DisplayName("L01 | RF-02 | RN-07: usa paginacao e ordenacao padrao")
+        void deveUsarPaginacaoEOrdenacaoPadrao() {
+            // Arrange
+            var pagina = configurarPagina();
+
+            // Act
+            var resultado = service.listar(FiltroLancamentos.vazio(), null, null);
+
+            // Assert
+            assertThat(resultado).isSameAs(pagina);
+            var pageable = verificarConsultaSemEscrita();
+            assertThat(pageable.getPageNumber()).isZero();
+            assertThat(pageable.getPageSize()).isEqualTo(10);
+            assertThat(pageable.getSort().toList())
+                    .containsExactly(Sort.Order.desc("data"), Sort.Order.desc("id"));
+        }
+
+        @ParameterizedTest(name = "pagina={0}, tamanho={1}, tamanho esperado={2}")
+        @CsvSource({"0, 1, 1", "1, 50, 50", "2, , 10"})
+        @DisplayName("L02 | RF-02 | RN-07: encaminha limites validos de paginacao")
+        void deveEncaminharPaginacaoValida(int numero, Integer tamanho, int tamanhoEsperado) {
+            // Arrange
+            var pagina = configurarPagina();
+
+            // Act
+            var resultado = service.listar(FiltroLancamentos.vazio(), numero, tamanho);
+
+            // Assert
+            assertThat(resultado).isSameAs(pagina);
+            var pageable = verificarConsultaSemEscrita();
+            assertThat(pageable.getPageNumber()).isEqualTo(numero);
+            assertThat(pageable.getPageSize()).isEqualTo(tamanhoEsperado);
+        }
+
+        @ParameterizedTest(name = "pagina={0}, tamanho={1}")
+        @CsvSource({"-1, 10", "0, 0", "0, 51"})
+        @DisplayName("L03 | RF-02 | RN-07: recusa paginacao invalida sem consultar")
+        void deveRecusarPaginacaoInvalida(int numero, int tamanho) {
+            // Arrange
+            var filtro = FiltroLancamentos.vazio();
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.listar(filtro, numero, tamanho))
+                    .isInstanceOf(RequisicaoInvalidaException.class);
+            verifyNoInteractions(repository);
+        }
+
+        @ParameterizedTest(name = "{0}")
+        @CsvSource({
+                "sem datas, , , ,",
+                "somente inicio, 2026-12-01, , ,",
+                "somente fim, , 2026-12-08, ,",
+                "datas iguais, 2026-12-08, 2026-12-08, ,",
+                "intervalo crescente, 2026-12-01, 2026-12-08, ,",
+                "filtros combinados, 2026-12-01, 2026-12-08, SAIDA, MORADIA"
+        })
+        @DisplayName("L04 | RF-02: aceita periodos validos e filtros opcionais")
+        void deveAceitarPeriodosValidosEFiltrosOpcionais(String cenario, LocalDate inicio,
+                LocalDate fim, TipoLancamento tipo, Categoria categoria) {
+            // Arrange
+            var filtro = new FiltroLancamentos(tipo, categoria, inicio, fim);
+            var pagina = configurarPagina();
+
+            // Act
+            var resultado = service.listar(filtro, 0, 10);
+
+            // Assert
+            assertThat(resultado).isSameAs(pagina);
+            // A Specification e encaminhada; seus predicados no banco pertencem a T2.
+            verificarConsultaSemEscrita();
+        }
+
+        @Test
+        @DisplayName("L05 | RF-02: recusa periodo invertido sem consultar")
+        void deveRecusarPeriodoInvertidoNaListagem() {
+            // Arrange
+            var filtro = new FiltroLancamentos(null, null,
+                    LocalDate.of(2026, 12, 8), LocalDate.of(2026, 12, 1));
+
+            // Act / Assert
+            assertThatThrownBy(() -> service.listar(filtro, 0, 10))
+                    .isInstanceOf(RequisicaoInvalidaException.class);
+            verifyNoInteractions(repository);
+        }
     }
 
     @Nested

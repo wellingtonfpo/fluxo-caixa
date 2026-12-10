@@ -1,8 +1,10 @@
+# Relatório de testes do FluxoCaixa — T7
+
 ## Estratégia de testes — T7
 
 O T7 verifica o FluxoCaixa de ponta a ponta com Selenium WebDriver e JUnit 5. Os testes executam no Chrome, com o front-end compilado e servido pelo Vite Preview, o back-end Spring Boot no perfil `e2e` e o banco H2 em memória.
 
-O `BaseE2ETest` abre o navegador e limpa o banco antes de cada teste. Quando o cenário precisa de lançamentos existentes, o `ApiE2E` prepara esses dados pela API real. As ações sob teste, como cadastrar, editar, filtrar e excluir, são feitas pelo navegador. Os Page Objects `PaginaLancamentos` e `DialogoExclusao` concentram os seletores e as ações da interface. O T7 usa esperas explícitas e roda sem mocks.
+O `BaseE2ETest` abre o Chrome uma vez para a classe de testes e encerra o navegador ao final. Antes de cada teste, limpa o banco pela API e abre a página da aplicação. Quando o cenário precisa de lançamentos existentes, o `ApiE2E` prepara esses dados pela API real. As ações sob teste, como cadastrar, editar, filtrar e excluir, são feitas pelo navegador. Os Page Objects `PaginaLancamentos` e `DialogoExclusao` concentram os seletores e as ações da interface. O T7 usa esperas explícitas e roda sem mocks.
 
 ## Cenários executados — T7
 

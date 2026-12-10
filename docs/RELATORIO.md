@@ -2,7 +2,7 @@
 
 **Equipe:** Davy, Kauan e Emanuel · **Disciplina:** Testes e Qualidade de Software (ADS) · **Branch:** `grupo05`
 
-> Este arquivo reúne a parte do **Emanuel** (front-end: T5 e T6). As seções 1, 4 (back-end e E2E) e 7 são de Davy e as evidências de JaCoCo/E2E são de Kauan;
+> **Emanuel** (front-end: T5 e T6). As seções 1, 4 (back-end e E2E) e 7 são de Davy e as evidências de JaCoCo/E2E são de Kauan;
 
 ## 1. Estratégia de testes
 

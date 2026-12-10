@@ -123,6 +123,21 @@ Lines        : 97.69% ( 212/217 )
 Linhas sem cobertura: `App.tsx` (montagem simples da raiz, 4 linhas), `FormularioLancamento.tsx` linha 70, `PaginaLancamentos.tsx` linhas 52 e 63 e pequenos ramos de `useLancamentos.ts` e `Tabela`/`Filtros`.
 
 *(Back-end/JaCoCo e E2E: Davy e Kauan.)*
+### Resultados — Back-end (T3 e T4) e E2E (T7) (Kauan)
+
+Comandos: `cd backend && mvn verify` (JaCoCo) e `cd e2e && mvn test` (Selenium WebDriver com back-end no perfil `e2e` e front-end em `preview`).
+
+| Medida | Resultado | Meta |
+|---|---|---|
+| T3 — WebMvc (`LancamentoControllerWebMvcTest`) | 21 testes aprovados | ≥ 15 (meta 18) |
+| T4 — Integração (`@SpringBootTest`) | 11 cenários aprovados | ≥ 10 (meta 11) |
+| T7 — E2E Selenium (`FluxoCaixaE2ETest`) | 9 cenários aprovados | ≥ 8 (meta 9) |
+| Cobertura de linhas (Back-end / JaCoCo) | 99,5% (192/193) | ≥ 85% |
+| Cobertura de ramos (Back-end / JaCoCo) | 95% (45/47) | ≥ 75% |
+| Cobertura de instruções / métodos / classes | 99% / 100% / 100% | — |
+
+> **Print do JaCoCo:** `img/jacoco-backend.png` (relatório gerado em `backend/target/site/jacoco/index.html`).
+> <img width="1096" height="294" alt="PRINT FLUXO CAIXA" src="https://github.com/user-attachments/assets/5ebba2f4-0675-4235-8bf9-58b2295f7173" />
 
 ## 5. Experimentos de sabotagem (Emanuel)
 
@@ -135,6 +150,16 @@ Mutação aplicada em `frontend/src` (código de produção), teste executado e 
 
 Os dois experimentos foram detectados por testes unitários (T5). Ambas as mutações foram desfeitas e a suíte voltou a 138 testes verdes.
 
+### Experimento de sabotagem (Kauan)
+
+Mutação aplicada em `backend/src/main/java/br/edu/ads/fluxocaixa/service/LancamentoService.java`, testes executados e alteração revertida em seguida.
+
+| # | Alteração | Resultado durante a sabotagem |
+|---|---|---|
+| 3 | `LancamentoService.garantirAberto`: `lancamento.getData().isBefore(limite)` → `lancamento.getData().isAfter(limite)` (RN-05) | 1 falha em 2 testes executados (30 dias passou; 31 dias falhou). O teste esperava `LancamentoFechadoException`, mas a execução seguiu indevidamente até `LancamentoService.saldoAtual()`, lançando `NullPointerException` (`Cannot invoke "BigDecimal.subtract(BigDecimal)"`). |
+
+Após restaurar `lancamento.getData().isBefore(limite)`, os dois testes voltaram a passar (2 executados, 0 falhas, 0 erros — `BUILD SUCCESS`), mantendo `LancamentoService.java` inalterado.
+
 ## 6. Defeitos, ambiguidades e limitações (front-end)
 
 - **Nenhuma divergência** entre enunciado e comportamento real foi encontrada no front-end, então não há teste `it.skip`.
@@ -144,6 +169,7 @@ Os dois experimentos foram detectados por testes unitários (T5). Ambas as muta�
 - **Respostas fora de ordem:** os handlers MSW atendem requisições em paralelo e a ordem de chegada não é a de envio. Os testes de filtros procuram a requisição com todos os filtros em vez de olhar a última.
 - **MSW 3:** a opção para falhar em requisições sem handler é `onUnhandledFrame` (e não `onUnhandledRequest`, de versões antigas). Com o nome antigo, o `tsc` falhava.
 - **Não testado:** acessibilidade além de roles/labels, estilos (CSS desligado no Vitest) e comportamento em navegadores reais (coberto pelos E2E do Kauan).
+- **Back-end — Precedência do `@Valid` no `PUT /api/lancamentos/{id}` (Kauan):** no `LancamentoController`, o Bean Validation roda antes de `LancamentoService.atualizar`. Por isso, um `PUT` com corpo inválido para um `id` inexistente retorna `400 VALIDACAO` antes da checagem de `404 NAO_ENCONTRADO` do serviço. A ordem de precedência do serviço (`404 → RN-05 → RN-03 → RN-04`) vale após a validação do corpo.
 
 ## 7. Uso de IA
 

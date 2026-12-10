@@ -105,8 +105,6 @@ Comando: `cd frontend && npm run test:coverage` (Vitest 5.1.2, cobertura v8). Tr
 
 Testes por arquivo: `validacao` 41, `datas` 14, `FormularioLancamento` 12, `PaginaLancamentos` (T6) 12, `lancamentosApi` 11, `formatacao` 10, `DialogoConfirmacao` 7, `FiltrosLancamentos` 7, `TabelaLancamentos` 7, `useLancamentos` 6, `Paginacao` 6, `CartoesResumo` 5. Muitos casos vêm de `it.each` (cada linha da tabela conta como um teste).
 
-> **Print do Vitest:** a captura de tela do terminal (`npm run test:coverage`) deve ser inserida aqui, em `img/vitest-terminal.png`, tirada na máquina do Emanuel.
-
 Resumo impresso pelo Vitest no terminal ao final de `npm run test:coverage`:
 
 ```text

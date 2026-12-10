@@ -83,7 +83,7 @@ public abstract class BaseE2ETest {
      * Digitar com sendKeys depende do idioma do navegador; este método não depende e dispara
      * o evento que o React escuta.
      */
-    protected static void preencherData(WebElement campo, String dataIso) {
+    public static void preencherData(WebElement campo, String dataIso) {
         ((JavascriptExecutor) driver).executeScript(
                 "const el = arguments[0];"
                         + "Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, arguments[1]);"

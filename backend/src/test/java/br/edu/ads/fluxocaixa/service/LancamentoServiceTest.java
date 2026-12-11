@@ -355,7 +355,7 @@ class LancamentoServiceTest {
             saldoAtual("100.00", "60.00");
 
             assertThatThrownBy(() -> service.excluir(1L)).isInstanceOf(SaldoInsuficienteException.class);
-            verify(repositorio, never()).delete(any());
+            verify(repositorio, never()).delete(any(Lancamento.class));
         }
 
         @Test
@@ -377,7 +377,7 @@ class LancamentoServiceTest {
             existe(l);
 
             assertThatThrownBy(() -> service.excluir(1L)).isInstanceOf(LancamentoFechadoException.class);
-            verify(repositorio, never()).delete(any());
+            verify(repositorio, never()).delete(any(Lancamento.class));
         }
 
         @Test
@@ -397,7 +397,7 @@ class LancamentoServiceTest {
             when(repositorio.findById(5L)).thenReturn(Optional.empty());
 
             assertThatThrownBy(() -> service.excluir(5L)).isInstanceOf(LancamentoNaoEncontradoException.class);
-            verify(repositorio, never()).delete(any());
+            verify(repositorio, never()).delete(any(Lancamento.class));
         }
     }
 

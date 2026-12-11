@@ -1,0 +1,244 @@
+﻿Etapa: S03
+HEAD: 9edf6d0d285996f7152d98628210ac58dceea3fc
+Inicio: 2026-12-09T14:49:00.7747717-03:00
+Diretorio: C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\isolado\backend
+Comando: mvn clean test
+Arquivo: C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\isolado\backend\src\main\java\br\edu\ads\fluxocaixa\domain\Lancamento.java
+Regra: RN-04
+Original: return tipo == TipoLancamento.ENTRADA ? valor : valor.negate();
+Mutante: return tipo == TipoLancamento.ENTRADA ? valor : valor;
+SHA256 original: 2DCD780EA9BA6B0648538F3A84FE631609BADD761C08B77D96AF67B09DA5F3E0
+SHA256 mutante: 5A63D710A6231C9245073250621965E097E42B1AD632FEEB80B05535DF04FF29
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< br.edu.ads:fluxo-caixa-backend >-------------------
+[INFO] Building fluxo-caixa-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ fluxo-caixa-backend ---
+[INFO] Deleting C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\isolado\backend\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ fluxo-caixa-backend ---
+[INFO] argLine set to -javaagent:C:\\Users\\caike\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\caike\\AppData\\Local\\Temp\\auditoria-t1-9edf6d0\\isolado\\backend\\target\\jacoco.exec,excludes=br/edu/ads/fluxocaixa/FluxoCaixaApplication*:br/edu/ads/fluxocaixa/config/**
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ fluxo-caixa-backend ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ fluxo-caixa-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ fluxo-caixa-backend ---
+[INFO] skip non existing resourceDirectory C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\isolado\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ fluxo-caixa-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ fluxo-caixa-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.ads.fluxocaixa.domain.LancamentoTest
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.442 s <<< FAILURE! -- in br.edu.ads.fluxocaixa.domain.LancamentoTest
+[ERROR] br.edu.ads.fluxocaixa.domain.LancamentoTest.deveAplicarSinalAoEfeitoNoSaldo(TipoLancamento, String)[2] -- Time elapsed: 0.034 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: -10.25
+ but was: 10.25
+	at br.edu.ads.fluxocaixa.domain.LancamentoTest.deveAplicarSinalAoEfeitoNoSaldo(LancamentoTest.java:28)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+14:49:11.178 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.985 s -- in br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+mvn.cmd : Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future 
+releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+No C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\executar.ps1:97 caractere:5
++     & mvn.cmd clean test > "$log.mvn" 2>&1
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito is curr...ockito.html#0.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\caike\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.953 s -- in br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.079 s <<< FAILURE! -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[ERROR] br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao.deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao.deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo(LancamentoServiceTest.java:629)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[ERROR] Tests run: 15, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.084 s <<< FAILURE! -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[ERROR] br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao.deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao.deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo(LancamentoServiceTest.java:399)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   LancamentoTest.deveAplicarSinalAoEfeitoNoSaldo:28 
+expected: -10.25
+ but was: 10.25
+[ERROR]   LancamentoServiceTest$Criacao.deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo:629 
+Expecting code to raise a throwable.
+[ERROR]   LancamentoServiceTest$Edicao.deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo:399 
+Expecting code to raise a throwable.
+[INFO] 
+[ERROR] Tests run: 84, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.917 s
+[INFO] Finished at: 2026-12-09T14:49:14-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project fluxo-caixa-backend: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\isolado\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+RESULTADOS EXTRAIDOS DOS XML SUREFIRE:
+{
+    "Stage":  "S03",
+    "ExitCode":  1,
+    "Tests":  84,
+    "Passed":  81,
+    "Failures":  3,
+    "Errors":  0,
+    "Skipped":  0,
+    "WallSeconds":  13.578011,
+    "MavenTime":  "[INFO] Total time:  10.917 s",
+    "Details":  [
+                    {
+                        "Class":  "br.edu.ads.fluxocaixa.domain.LancamentoTest",
+                        "Method":  "deveAplicarSinalAoEfeitoNoSaldo(TipoLancamento, String)[2]",
+                        "Type":  "org.opentest4j.AssertionFailedError",
+                        "Message":  "\nexpected: -10.25\n but was: 10.25",
+                        "Detail":  "org.opentest4j.AssertionFailedError: \n\nexpected: -10.25\n but was: 10.25\n\tat br.edu.ads.fluxocaixa.domain.LancamentoTest.deveAplicarSinalAoEfeitoNoSaldo(LancamentoTest.java:28)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+                    },
+                    {
+                        "Class":  "br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao",
+                        "Method":  "deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo",
+                        "Type":  "java.lang.AssertionError",
+                        "Message":  "\nExpecting code to raise a throwable.",
+                        "Detail":  "java.lang.AssertionError: \n\nExpecting code to raise a throwable.\n\tat br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao.deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo(LancamentoServiceTest.java:629)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+                    },
+                    {
+                        "Class":  "br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao",
+                        "Method":  "deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo",
+                        "Type":  "java.lang.AssertionError",
+                        "Message":  "\nExpecting code to raise a throwable.",
+                        "Detail":  "java.lang.AssertionError: \n\nExpecting code to raise a throwable.\n\tat br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao.deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo(LancamentoServiceTest.java:399)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+                    }
+                ],
+    "Coverage":  [
+
+                 ]
+}
+SHA256 restaurado: 2DCD780EA9BA6B0648538F3A84FE631609BADD761C08B77D96AF67B09DA5F3E0; identico: True
+Manifestos completos de src (producao e testes) e pom.xml: identicos antes/depois.
+Identificadores e mensagens extraidos dos XML em UTF-8:
+[
+    {
+        "Id":  "E01",
+        "Class":  "br.edu.ads.fluxocaixa.domain.LancamentoTest",
+        "Method":  "deveAplicarSinalAoEfeitoNoSaldo(TipoLancamento, String)[2]",
+        "Type":  "org.opentest4j.AssertionFailedError",
+        "Message":  "\nexpected: -10.25\n but was: 10.25",
+        "Detail":  "org.opentest4j.AssertionFailedError: \n\nexpected: -10.25\n but was: 10.25\n\tat br.edu.ads.fluxocaixa.domain.LancamentoTest.deveAplicarSinalAoEfeitoNoSaldo(LancamentoTest.java:28)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+    },
+    {
+        "Id":  "C04",
+        "Class":  "br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao",
+        "Method":  "deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo",
+        "Type":  "java.lang.AssertionError",
+        "Message":  "\nExpecting code to raise a throwable.",
+        "Detail":  "java.lang.AssertionError: \n\nExpecting code to raise a throwable.\n\tat br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao.deveRecusarSaidaQueDeixaSaldoNegativoEmUmCentavo(LancamentoServiceTest.java:629)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+    },
+    {
+        "Id":  "U09",
+        "Class":  "br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao",
+        "Method":  "deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo",
+        "Type":  "java.lang.AssertionError",
+        "Message":  "\nExpecting code to raise a throwable.",
+        "Detail":  "java.lang.AssertionError: \n\nExpecting code to raise a throwable.\n\tat br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao.deveRecusarTrocaDeEntradaPorSaidaComSaldoNegativo(LancamentoServiceTest.java:399)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+    }
+]

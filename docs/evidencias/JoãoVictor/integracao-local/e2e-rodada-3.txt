@@ -1,0 +1,38 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< br.edu.ads:fluxo-caixa-e2e >---------------------
+[INFO] Building fluxo-caixa-e2e 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ fluxo-caixa-e2e ---
+[INFO] skip non existing resourceDirectory /tmp/fluxocaixa-coletivo/e2e/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ fluxo-caixa-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ fluxo-caixa-e2e ---
+[INFO] skip non existing resourceDirectory /tmp/fluxocaixa-coletivo/e2e/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ fluxo-caixa-e2e ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ fluxo-caixa-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.ads.fluxocaixa.e2e.LancamentosE2ETest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.147 s -- in br.edu.ads.fluxocaixa.e2e.LancamentosE2ETest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.530 s
+[INFO] Finished at: 2026-12-11T14:04:02-03:00
+[INFO] ------------------------------------------------------------------------

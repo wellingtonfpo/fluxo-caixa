@@ -1,0 +1,155 @@
+﻿Etapa: Final1
+HEAD: 9edf6d0d285996f7152d98628210ac58dceea3fc
+Inicio: 2026-12-09T14:50:14.6703803-03:00
+Diretorio: C:\Users\caike\OneDrive\Desktop\trabalhotestes\fluxo-caixa\backend
+Comando: mvn clean test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< br.edu.ads:fluxo-caixa-backend >-------------------
+[INFO] Building fluxo-caixa-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ fluxo-caixa-backend ---
+[INFO] Deleting C:\Users\caike\OneDrive\Desktop\trabalhotestes\fluxo-caixa\backend\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ fluxo-caixa-backend ---
+[INFO] argLine set to -javaagent:C:\\Users\\caike\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\caike\\OneDrive\\Desktop\\trabalhotestes\\fluxo-caixa\\backend\\target\\jacoco.exec,excludes=br/edu/ads/fluxocaixa/FluxoCaixaApplication*:br/edu/ads/fluxocaixa/config/**
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ fluxo-caixa-backend ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ fluxo-caixa-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ fluxo-caixa-backend ---
+[INFO] skip non existing resourceDirectory C:\Users\caike\OneDrive\Desktop\trabalhotestes\fluxo-caixa\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ fluxo-caixa-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ fluxo-caixa-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.ads.fluxocaixa.domain.LancamentoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.395 s -- in br.edu.ads.fluxocaixa.domain.LancamentoTest
+[INFO] Running br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+14:50:25.791 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.004 s -- in br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+mvn.cmd : Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future 
+releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+No C:\Users\caike\AppData\Local\Temp\auditoria-t1-9edf6d0\executar.ps1:106 caractere:5
++     & mvn.cmd clean test > "$log.mvn" 2>&1
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito is curr...ockito.html#0.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\caike\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.117 s -- in br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.377 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 84, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ fluxo-caixa-backend ---
+[INFO] Loading execution data file C:\Users\caike\OneDrive\Desktop\trabalhotestes\fluxo-caixa\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'fluxo-caixa-backend' with 22 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.068 s
+[INFO] Finished at: 2026-12-09T14:50:29-03:00
+[INFO] ------------------------------------------------------------------------
+RESULTADOS EXTRAIDOS DOS XML SUREFIRE:
+{
+    "Stage":  "Final1",
+    "ExitCode":  0,
+    "Tests":  84,
+    "Passed":  84,
+    "Failures":  0,
+    "Errors":  0,
+    "Skipped":  0,
+    "WallSeconds":  15.114530199999999,
+    "MavenTime":  "[INFO] Total time:  12.068 s",
+    "Details":  [
+
+                ],
+    "Coverage":  [
+                     {
+                         "Scope":  "Global",
+                         "Type":  "BRANCH",
+                         "Covered":  32,
+                         "Missed":  15
+                     },
+                     {
+                         "Scope":  "Global",
+                         "Type":  "LINE",
+                         "Covered":  129,
+                         "Missed":  65
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/domain/Lancamento",
+                         "Type":  "BRANCH",
+                         "Covered":  2,
+                         "Missed":  0
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/domain/Lancamento",
+                         "Type":  "LINE",
+                         "Covered":  22,
+                         "Missed":  2
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/service/LancamentoService",
+                         "Type":  "BRANCH",
+                         "Covered":  28,
+                         "Missed":  0
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/service/LancamentoService",
+                         "Type":  "LINE",
+                         "Covered":  73,
+                         "Missed":  0
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/dto/LancamentoRequest",
+                         "Type":  "BRANCH",
+                         "Covered":  2,
+                         "Missed":  0
+                     },
+                     {
+                         "Scope":  "br/edu/ads/fluxocaixa/dto/LancamentoRequest",
+                         "Type":  "LINE",
+                         "Covered":  3,
+                         "Missed":  0
+                     }
+                 ]
+}
+Manifestos completos de src (producao e testes) e pom.xml: identicos antes/depois.

@@ -1,15 +1,12 @@
-# Relatório de Testes – FluxoCaixa (Grupo XX)
-
-> Rascunho. Os trechos marcados com **[PREENCHER]** dependem da execução na máquina do grupo
-> (números de cobertura, tempos, capturas de tela e resultado das sabotagens).
+# Relatório de Testes – FluxoCaixa (Grupo 04)
 
 Integrantes e responsabilidades:
 
 | Integrante | Parte | Arquivos |
 | --- | --- | --- |
-| Integrante 1 – [NOME] | T1 (unitário back-end) e T2 (persistência) + dados de teste do back-end | `support/`, `dto/`, `domain/`, `service/`, `repository/` |
-| Integrante 2 – [NOME] | T3 (camada web), T4 (aplicação completa) e T7 (E2E Selenium) | `controller/`, `integracao/`, `e2e/` |
-| Integrante 3 – [NOME] | T5 (unitário front-end), T6 (integração com MSW) e consolidação do relatório | `frontend/src/**/*.test.ts(x)`, `frontend/src/test/` |
+| Carlos Andrey Bezerra Henrique | T1 (unitário back-end) e T2 (persistência) + dados de teste do back-end | `support/`, `dto/`, `domain/`, `service/`, `repository/` |
+| Maria Eduarda Machado Costa | T3 (camada web), T4 (aplicação completa) e T7 (E2E Selenium) | `controller/`, `integracao/`, `e2e/` |
+| Rogeane Alves Bezerra | T5 (unitário front-end), T6 (integração com MSW) e consolidação do relatório | `frontend/src/**/*.test.ts(x)`, `frontend/src/test/` |
 
 ## 1. Estratégia de testes
 
@@ -82,37 +79,50 @@ Decisões:
 | data | ≥ 2000-01-01 | 2000-01-01 / 1999-12-31 | válida / inválida |
 | idade do lançamento | ≤ 30 dias | 30 / 31 dias | editável / `LANCAMENTO_FECHADO` |
 
-## 4. Resultados [PREENCHER]
+## 4. Resultados
 
 | Grupo | Nº de testes (métodos / execuções) | Tempo |
 | --- | --- | --- |
-| T1 | 48 métodos, 10 `@ParameterizedTest` (execuções: ver Surefire) | |
-| T2 | 10 | |
-| T3 | 33 | |
-| T4 | 14 cenários | |
-| T5 | 92 execuções | |
-| T6 | 12 cenários | |
-| T7 | 9 cenários | |
+| T1 | 75 execuções (48 métodos, 10 `@ParameterizedTest`) | < 1 s |
+| T2 | 10 | 0,5 s |
+| T3 | 33 | 9,5 s (inclui subir o contexto web) |
+| T4 | 13 cenários (12 no perfil padrão + 1 no perfil `e2e`) | 8,1 s |
+| T5 | 92 execuções | 11,2 s para T5 + T6 juntos (`npx vitest run --coverage`, 12 arquivos, 104 testes) |
+| T6 | 12 cenários | (incluído acima) |
+| T7 | 9 cenários (todos os 9 do enunciado) | 14,7 s (43 s com a compilação do Maven) |
 
-Cobertura back-end (JaCoCo): linhas **[PREENCHER]%**, ramos **[PREENCHER]%** – captura de `backend/target/site/jacoco/index.html`.
-Cobertura front-end (Vitest v8): linhas **97,69%**, ramos **93,46%** (medido no desenvolvimento; confirmar e anexar a captura de `frontend/coverage/index.html`).
-Estabilidade: três execuções seguidas de `mvn verify`, `npm run test:coverage` e `mvn test` (e2e) sem falhas **[PREENCHER]**.
+E2E: `mvn test` em `e2e/` (Chrome, back-end no perfil `e2e`, front-end via `npm run preview`) – 9 testes, 0 falhas, `BUILD SUCCESS`.
+Back-end: `mvn clean verify` com JDK 21 – 131 testes, 0 falhas, 0 ignorados, `BUILD SUCCESS` em 34 s.
+Cobertura back-end (JaCoCo): linhas **100%**, ramos **95,7%** (metas: 85% e 75%) – captura de `backend/target/site/jacoco/index.html`:
 
-## 5. Experimentos de sabotagem [PREENCHER com o resultado real]
+![Cobertura do back-end (JaCoCo)](cobertura-backend.png)
 
-Cada integrante fez uma alteração, rodou a suíte, registrou o que ficou vermelho e desfez a alteração (`git restore`).
+Cobertura front-end (Vitest v8): linhas **97,69%**, ramos **93,46%** (metas: 80% e 70%) – captura de `frontend/coverage/index.html`:
 
-| # | Alteração no código de produção | Testes que falharam |
-| --- | --- | --- |
-| 1 (Integrante 1) | RN-05: em `LancamentoService.garantirAberto`, `isBefore(limite)` trocado por `!isAfter(limite)` (equivale a trocar `<` por `<=`) | esperado: `devePermitirEdicao_quandoAteTrintaDias[30]`, `devePermitirExclusao_quandoExatamenteTrintaDias`, `FluxoCaixaIntegracaoTest.deveAplicarJanelaDeEdicao_comClockFixo` |
-| 2 (Integrante 2) | RN-01: remover o `strip()` do construtor de `LancamentoRequest` | esperado: `LancamentoRequestValidacaoTest` (`"   "`, `"  ab  "`, aparar), `deveSalvarDescricaoAparada`, `deveEntregarDescricaoAparadaAoServico` |
-| 3 (Integrante 3) | Front-end, RN-05: em `utils/datas.ts`, trocar `> DIAS_JANELA_EDICAO` por `>=` | esperado: `datas.test.ts` (30 dias), `TabelaLancamentos.test.tsx` "com exatamente 30 dias…" |
-| 4 (extra) | RN-04: em `Lancamento.efeitoNoSaldo`, inverter o sinal da saída | esperado: `LancamentoTest`, testes de saldo do `LancamentoServiceTest` e do `FluxoCaixaIntegracaoTest` |
+![Cobertura do front-end (Vitest)](cobertura-frontend.png)
+
+Estabilidade: `mvn verify` (back-end) e `npm run test:coverage` (front-end) executados 3 vezes seguidas, sempre com
+131/131 e 104/104 testes aprovados e a mesma cobertura (nenhuma falha intermitente). E2E: `mvn test` em `e2e/` executado 3 vezes seguidas, sempre
+9/9 cenários aprovados.
+
+## 5. Experimentos de sabotagem
+
+Cada alteração foi feita no código de produção, a suíte foi executada e a alteração foi desfeita em seguida
+(`git checkout -- <arquivo>`); nenhuma delas foi entregue. Em todas, pelo menos um teste ficou vermelho.
+
+| # | Alteração no código de produção | Resultado | Testes que falharam |
+| --- | --- | --- | --- |
+| 1 | RN-05: em `LancamentoService.garantirAberto`, `lancamento.getData().isBefore(limite)` trocado por `!lancamento.getData().isAfter(limite)` (equivale a trocar `<` por `<=`) | 131 testes, 1 falha e 2 erros | `LancamentoServiceTest$Atualizar.devePermitirEdicao_quandoAteTrintaDias` (caso de 30 dias); `LancamentoServiceTest$Excluir.devePermitirExclusao_quandoExatamenteTrintaDias`; `FluxoCaixaIntegracaoTest.deveAplicarJanelaDeEdicao_comClockFixo` |
+| 2 | RN-01: no construtor de `LancamentoRequest`, `descricao.strip()` removido (a descrição deixa de ser aparada) | 131 testes, 7 falhas | `LancamentoRequestValidacaoTest$Descricao`: `deveRecusarDescricao_quandoVaziaSoEspacosOuCurta` (casos `"   "` e `"  ab  "`), `deveApararDescricao_noConstrutorDoRecord`, `deveAceitarDescricao_quando100CaracteresMaisEspacosNasPontas`; `LancamentoServiceTest$Criar.deveSalvarLancamento_comDadosNormalizadosECriadoEmDoClock`; `LancamentoServiceTest.deveSalvarDescricaoAparada`; `LancamentoControllerWebTest$Criar.deveEntregarDescricaoAparadaAoServico` |
+| 3 | RN-05 no front-end: em `utils/datas.ts`, `> DIAS_JANELA_EDICAO` trocado por `>= DIAS_JANELA_EDICAO` | 104 testes, 3 falhas | `datas.test.ts` "lançamento de 2026-11-10 (30 dias) -> fechado = false" e "usa a data de hoje do navegador…"; `TabelaLancamentos.test.tsx` "RN-05: com exatamente 30 dias as ações continuam habilitadas…" |
+
+Conclusão: as três mutações nos limites e na normalização foram detectadas por testes unitários e também por testes
+de integração, o que indica que os casos de valor-limite (30/31 dias, descrição com espaços) estão de fato verificados.
 
 ## 6. Defeitos, ambiguidades e limitações
 
-- **Defeitos**: nenhum teste ignorado até o momento. Se algum teste falhar por defeito real, marcar com
-  `@Disabled("DEFEITO: ...")` / `it.skip` com comentário e descrever aqui. **[PREENCHER]**
+- **Defeitos**: nenhum defeito real foi encontrado; nenhum teste está ignorado (`@Disabled`/`it.skip`). Os 131 testes do
+  back-end e os 104 do front-end passam.
 - **Ambiguidade – espaços Unicode**: o front-end usa `trim()` (remove também o espaço não separável U+00A0) e o back-end
   usa `strip()` (que não remove U+00A0). Uma descrição como `" ab "` é inválida no cliente e válida na API.
 - **Ambiguidade – "hoje"**: o back-end calcula "hoje" no fuso America/Sao_Paulo e o front-end no fuso do navegador; perto
@@ -126,7 +136,21 @@ Cada integrante fez uma alteração, rodou a suíte, registrou o que ficou verme
 
 ## 7. Uso de IA
 
-Usamos o Claude (Anthropic) para propor a divisão do trabalho, gerar um primeiro rascunho dos testes e deste relatório.
-Validação: cada integrante leu e entendeu os testes da sua parte, rodou a suíte localmente (três vezes), conferiu a
-cobertura e fez os experimentos de sabotagem para confirmar que os testes falham quando o código está errado.
-**[Ajustar para descrever o que o grupo realmente fez.]**
+Ferramenta: Claude (Anthropic).
+
+Para que foi usado:
+
+- leitura do enunciado e do código e proposta de divisão do trabalho entre os três integrantes;
+- geração da primeira versão de todos os testes (T1 a T7), dos *builders*/*object mothers*, dos Page Objects e do
+  rascunho deste relatório;
+- correção de um erro de compilação encontrado na primeira execução (`verify(...).delete(any())` ambíguo no
+  `LancamentoServiceTest`) e diagnóstico de uma falha de ambiente (o Maven estava usando o JDK 25, incompatível com o
+  Mockito/Byte Buddy do projeto; a suíte passou a rodar com o JDK 21 exigido pelo enunciado).
+
+Como validamos o que foi gerado:
+
+- executamos toda a suíte nas nossas máquinas, três vezes seguidas (back-end, front-end e E2E), sem falhas;
+- conferimos a cobertura nos relatórios do JaCoCo e do Vitest;
+- fizemos os três experimentos de sabotagem da seção 5 para comprovar que os testes falham quando o código de produção
+  está errado;
+- conferimos que nenhum arquivo de produção foi alterado (`git status` limpo após cada experimento).

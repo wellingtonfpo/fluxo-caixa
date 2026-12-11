@@ -1,0 +1,38 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fluxo-caixa-frontend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /tmp/fluxocaixa-coletivo/frontend
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  47 passed (47)
+   Start at  14:01:53
+   Duration  2.57s (environment 63%, tests 21%, setup 7%, import 6%, worker 3%, transform 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.46 |    88.88 |   97.29 |   96.77 |                   
+ src/api           |     100 |     91.3 |     100 |     100 |                   
+  ...amentosApi.ts |     100 |     90.9 |     100 |     100 | 46-47             
+ src/components    |   97.75 |    92.53 |   97.43 |   97.67 |                   
+  ...ncamentos.tsx |      90 |      100 |   88.88 |      90 | 13                
+  ...ancamento.tsx |   97.91 |     87.5 |     100 |   97.87 | 70                
+  ...ncamentos.tsx |     100 |    92.85 |     100 |     100 | 14                
+ src/hooks         |     100 |       50 |     100 |     100 |                   
+  ...ancamentos.ts |     100 |       50 |     100 |     100 | 36-42             
+ src/pages         |   85.71 |       75 |    87.5 |    87.5 |                   
+  ...ncamentos.tsx |   85.71 |       75 |    87.5 |    87.5 | 33,52,63,71-72    
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.46% ( 218/226 )
+Branches     : 88.88% ( 136/153 )
+Functions    : 97.29% ( 72/74 )
+Lines        : 96.77% ( 210/217 )
+================================================================================

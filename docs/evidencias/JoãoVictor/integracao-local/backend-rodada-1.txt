@@ -1,0 +1,297 @@
+Picked up JAVA_TOOL_OPTIONS: -javaagent:/home/agent/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< br.edu.ads:fluxo-caixa-backend >-------------------
+[INFO] Building fluxo-caixa-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ fluxo-caixa-backend ---
+[INFO] argLine set to -javaagent:/home/agent/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/tmp/fluxocaixa-coletivo/backend/target/jacoco.exec,excludes=br/edu/ads/fluxocaixa/FluxoCaixaApplication*:br/edu/ads/fluxocaixa/config/**
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ fluxo-caixa-backend ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ fluxo-caixa-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ fluxo-caixa-backend ---
+[INFO] skip non existing resourceDirectory /tmp/fluxocaixa-coletivo/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ fluxo-caixa-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ fluxo-caixa-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -javaagent:/home/agent/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.994 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Consulta
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Criacao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Exclusao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Edicao
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest$Listagem
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.417 s -- in br.edu.ads.fluxocaixa.service.LancamentoServiceTest
+[INFO] Running br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in br.edu.ads.fluxocaixa.service.LancamentoResumoTest
+[INFO] Running br.edu.ads.fluxocaixa.repository.LancamentoRepositoryIntegrationTest
+14:04:14.701 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.edu.ads.fluxocaixa.repository.LancamentoRepositoryIntegrationTest]: LancamentoRepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:04:14.858 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.edu.ads.fluxocaixa.FluxoCaixaApplication for test class br.edu.ads.fluxocaixa.repository.LancamentoRepositoryIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-11T14:04:15.284-03:00  INFO 73 --- [fluxo-caixa] [           main] .f.r.LancamentoRepositoryIntegrationTest : Starting LancamentoRepositoryIntegrationTest using Java 21.0.7 with PID 73 (started by agent in /tmp/fluxocaixa-coletivo/backend)
+2026-12-11T14:04:15.285-03:00  INFO 73 --- [fluxo-caixa] [           main] .f.r.LancamentoRepositoryIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T14:04:15.676-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T14:04:15.748-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 62 ms. Found 1 JPA repository interface.
+2026-12-11T14:04:15.806-03:00  INFO 73 --- [fluxo-caixa] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-11T14:04:15.891-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:11a46a8f-43cd-4896-be3f-132f0f9f084d;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-11T14:04:16.271-03:00  INFO 73 --- [fluxo-caixa] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T14:04:16.326-03:00  INFO 73 --- [fluxo-caixa] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-11T14:04:16.369-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T14:04:16.549-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T14:04:16.658-03:00  INFO 73 --- [fluxo-caixa] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseFactory$EmbeddedDataSourceProxy@3b5cf4c6']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T14:04:17.452-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists lancamentos cascade 
+Hibernate: create table lancamentos (data date not null, valor numeric(11,2) not null, criado_em timestamp(6) with time zone not null, id bigint generated by default as identity, descricao varchar(100) not null, categoria enum ('ALIMENTACAO','LAZER','MORADIA','OUTROS','SALARIO','SAUDE','TRANSPORTE','VENDAS') not null, tipo enum ('ENTRADA','SAIDA') not null, primary key (id))
+Hibernate: create index idx_lancamentos_data on lancamentos (data)
+2026-12-11T14:04:17.500-03:00  INFO 73 --- [fluxo-caixa] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T14:04:17.799-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T14:04:18.912-03:00  INFO 73 --- [fluxo-caixa] [           main] .f.r.LancamentoRepositoryIntegrationTest : Started LancamentoRepositoryIntegrationTest in 3.981 seconds (process running for 6.722)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select l1_0.id,l1_0.categoria,l1_0.criado_em,l1_0.data,l1_0.descricao,l1_0.tipo,l1_0.valor from lancamentos l1_0 where 1=1 offset ? rows fetch first ? rows only
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select sum(l1_0.valor) from lancamentos l1_0 where l1_0.tipo=?
+Hibernate: select sum(l1_0.valor) from lancamentos l1_0 where l1_0.tipo=?
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select l1_0.id,l1_0.categoria,l1_0.criado_em,l1_0.data,l1_0.descricao,l1_0.tipo,l1_0.valor from lancamentos l1_0 where 1=1 and l1_0.data>=? and l1_0.data<=? offset ? rows fetch first ? rows only
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select l1_0.categoria,l1_0.tipo,sum(l1_0.valor) from lancamentos l1_0 where (cast(? as date) is null or l1_0.data>=?) and (cast(? as date) is null or l1_0.data<=?) group by l1_0.categoria,l1_0.tipo
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select l1_0.id,l1_0.categoria,l1_0.criado_em,l1_0.data,l1_0.descricao,l1_0.tipo,l1_0.valor from lancamentos l1_0 where 1=1 order by l1_0.data desc,l1_0.id desc offset ? rows fetch first ? rows only
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: insert into lancamentos (categoria,criado_em,data,descricao,tipo,valor,id) values (?,?,?,?,?,?,default)
+Hibernate: select l1_0.id,l1_0.categoria,l1_0.criado_em,l1_0.data,l1_0.descricao,l1_0.tipo,l1_0.valor from lancamentos l1_0 where 1=1 and l1_0.tipo=? and l1_0.categoria=? offset ? rows fetch first ? rows only
+Hibernate: select sum(l1_0.valor) from lancamentos l1_0 where l1_0.tipo=?
+Hibernate: select sum(l1_0.valor) from lancamentos l1_0 where l1_0.tipo=?
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.899 s -- in br.edu.ads.fluxocaixa.repository.LancamentoRepositoryIntegrationTest
+[INFO] Running br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in br.edu.ads.fluxocaixa.dto.LancamentoRequestValidationTest
+[INFO] Running br.edu.ads.fluxocaixa.domain.LancamentoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.ads.fluxocaixa.domain.LancamentoTest
+[INFO] Running br.edu.ads.fluxocaixa.controller.LancamentoControllerWebTest
+2026-12-11T14:04:19.576-03:00  INFO 73 --- [fluxo-caixa] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.ads.fluxocaixa.controller.LancamentoControllerWebTest]: LancamentoControllerWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T14:04:19.590-03:00  INFO 73 --- [fluxo-caixa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.ads.fluxocaixa.FluxoCaixaApplication for test class br.edu.ads.fluxocaixa.controller.LancamentoControllerWebTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-11T14:04:19.621-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.c.LancamentoControllerWebTest    : Starting LancamentoControllerWebTest using Java 21.0.7 with PID 73 (started by agent in /tmp/fluxocaixa-coletivo/backend)
+2026-12-11T14:04:19.622-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.c.LancamentoControllerWebTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T14:04:20.648-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T14:04:20.648-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T14:04:20.650-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-11T14:04:20.675-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.c.LancamentoControllerWebTest    : Started LancamentoControllerWebTest in 1.077 seconds (process running for 8.486)
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.582 s -- in br.edu.ads.fluxocaixa.controller.LancamentoControllerWebTest
+[INFO] Running br.edu.ads.fluxocaixa.TestResetProfileIntegrationTest
+2026-12-11T14:04:21.158-03:00  INFO 73 --- [fluxo-caixa] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.ads.fluxocaixa.TestResetProfileIntegrationTest]: TestResetProfileIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T14:04:21.167-03:00  INFO 73 --- [fluxo-caixa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.ads.fluxocaixa.FluxoCaixaApplication for test class br.edu.ads.fluxocaixa.TestResetProfileIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-11T14:04:21.200-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.TestResetProfileIntegrationTest  : Starting TestResetProfileIntegrationTest using Java 21.0.7 with PID 73 (started by agent in /tmp/fluxocaixa-coletivo/backend)
+2026-12-11T14:04:21.201-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.TestResetProfileIntegrationTest  : The following 1 profile is active: "e2e"
+2026-12-11T14:04:21.354-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T14:04:21.361-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
+2026-12-11T14:04:21.540-03:00  INFO 73 --- [fluxo-caixa] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T14:04:21.542-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T14:04:21.551-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T14:04:21.554-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T14:04:21.568-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn12: url=jdbc:h2:mem:fluxocaixa user=SA
+2026-12-11T14:04:21.570-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T14:04:21.582-03:00  INFO 73 --- [fluxo-caixa] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T14:04:21.606-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T14:04:21.611-03:00  INFO 73 --- [fluxo-caixa] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T14:04:21.927-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T14:04:21.928-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T14:04:21.928-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-11T14:04:21.939-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.TestResetProfileIntegrationTest  : Started TestResetProfileIntegrationTest in 0.765 seconds (process running for 9.75)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.885 s -- in br.edu.ads.fluxocaixa.TestResetProfileIntegrationTest
+[INFO] Running br.edu.ads.fluxocaixa.ApplicationIntegrationTest
+2026-12-11T14:04:22.048-03:00  INFO 73 --- [fluxo-caixa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.ads.fluxocaixa.FluxoCaixaApplication for test class br.edu.ads.fluxocaixa.ApplicationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-11T14:04:22.072-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.ApplicationIntegrationTest       : Starting ApplicationIntegrationTest using Java 21.0.7 with PID 73 (started by agent in /tmp/fluxocaixa-coletivo/backend)
+2026-12-11T14:04:22.072-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.ApplicationIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T14:04:22.189-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T14:04:22.196-03:00  INFO 73 --- [fluxo-caixa] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
+2026-12-11T14:04:22.274-03:00  INFO 73 --- [fluxo-caixa] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T14:04:22.276-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T14:04:22.282-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T14:04:22.283-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-11T14:04:22.284-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn22: url=jdbc:h2:mem:fluxocaixa user=SA
+2026-12-11T14:04:22.284-03:00  INFO 73 --- [fluxo-caixa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-11T14:04:22.285-03:00  INFO 73 --- [fluxo-caixa] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T14:04:22.304-03:00  INFO 73 --- [fluxo-caixa] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T14:04:22.308-03:00  INFO 73 --- [fluxo-caixa] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T14:04:22.412-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T14:04:22.413-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T14:04:22.413-03:00  INFO 73 --- [fluxo-caixa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-11T14:04:22.418-03:00  INFO 73 --- [fluxo-caixa] [           main] b.e.a.f.ApplicationIntegrationTest       : Started ApplicationIntegrationTest in 0.367 seconds (process running for 10.229)
+2026-12-11T14:04:22.498-03:00  WARN 73 --- [fluxo-caixa] [           main] o.s.web.servlet.PageNotFound             : No mapping for POST /api/test/reset
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.662 s -- in br.edu.ads.fluxocaixa.ApplicationIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 118, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ fluxo-caixa-backend ---
+[INFO] Loading execution data file /tmp/fluxocaixa-coletivo/backend/target/jacoco.exec
+[INFO] Analyzed bundle 'fluxo-caixa-backend' with 22 classes
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ fluxo-caixa-backend ---
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.pom (7.8 kB at 1.2 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom (20 kB at 322 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom (77 kB at 811 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.2/maven-archiver-3.6.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.2/maven-archiver-3.6.2.pom (4.4 kB at 100 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/41/maven-shared-components-41.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/41/maven-shared-components-41.pom (3.2 kB at 84 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.9.2/plexus-archiver-4.9.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.9.2/plexus-archiver-4.9.2.pom (6.0 kB at 136 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.4.2/plexus-io-3.4.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.4.2/plexus-io-3.4.2.pom (3.9 kB at 104 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/16/plexus-16.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/16/plexus-16.pom (28 kB at 921 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.pom (22 kB at 621 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/66/commons-parent-66.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/66/commons-parent-66.pom (77 kB at 939 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.pom (16 kB at 218 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.pom (31 kB at 401 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/iq80/snappy/snappy/0.4/snappy-0.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/iq80/snappy/snappy/0.4/snappy-0.4.pom (15 kB at 404 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.9/xz-1.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.9/xz-1.9.pom (2.0 kB at 31 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.5-11/zstd-jni-1.5.5-11.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.5-11/zstd-jni-1.5.5-11.pom (2.0 kB at 12 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.pom (3.0 kB at 43 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.jar (193 kB at 1.3 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.2/maven-archiver-3.6.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.9.2/plexus-archiver-4.9.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.4.2/plexus-io-3.4.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.jar (509 kB at 3.9 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.jar (1.1 MB at 4.7 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (658 kB at 2.0 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.jar (365 kB at 885 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/iq80/snappy/snappy/0.4/snappy-0.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/iq80/snappy/snappy/0.4/snappy-0.4.jar (58 kB at 109 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar (116 kB at 189 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.5-11/zstd-jni-1.5.5-11.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.5-11/zstd-jni-1.5.5-11.jar (6.8 MB at 8.6 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.9.2/plexus-archiver-4.9.2.jar (225 kB at 47 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.4.2/plexus-io-3.4.2.jar (79 kB at 16 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.2/maven-archiver-3.6.2.jar (27 kB at 5.5 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar (86 kB at 18 kB/s)
+[INFO] Building jar: /tmp/fluxocaixa-coletivo/backend/target/fluxo-caixa-backend-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.4.5:repackage (repackage) @ fluxo-caixa-backend ---
+[INFO] Replacing main artifact /tmp/fluxocaixa-coletivo/backend/target/fluxo-caixa-backend-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/fluxocaixa-coletivo/backend/target/fluxo-caixa-backend-1.0.0.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ fluxo-caixa-backend ---
+[INFO] Loading execution data file /tmp/fluxocaixa-coletivo/backend/target/jacoco.exec
+[INFO] Analyzed bundle 'fluxo-caixa-backend' with 22 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.206 s
+[INFO] Finished at: 2026-12-11T14:04:36-03:00
+[INFO] ------------------------------------------------------------------------

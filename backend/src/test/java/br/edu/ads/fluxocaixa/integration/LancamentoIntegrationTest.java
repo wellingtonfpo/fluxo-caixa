@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -84,6 +85,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RF-01 / RF-03 / RF-04 / RF-05: fluxo CRUD completo deve preservar criadoEm e excluir")
     void fluxoCrudCompletoDevePreservarCriadoEmEExcluir() throws Exception {
         long id = criar(entrada("Salário", "100.00", HOJE));
         MvcResult criado = mvc.perform(get("/api/lancamentos/" + id))
@@ -107,6 +109,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RF-06: evolução do saldo em múltiplas operações deve refletir no resumo")
     void evolucaoDoSaldoEmMultiplasOperacoesDeveConferirResumo() throws Exception {
         criar(entrada("Salário", "100.00", HOJE));
         criar(saida("Mercado", "40.00", HOJE));
@@ -119,6 +122,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RN-04: entrada e saída zerando saldo são aceitas e saída de 0.01 é recusada com 422")
     void entradaECobrancaAteZeroDevemSerAceitasSaidaUmCentavoDeveSerRecusada() throws Exception {
         criar(entrada("Salário", "100.00", HOJE));
         criar(saida("Aluguel", "100.00", HOJE));
@@ -131,6 +135,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RN-04: DELETE e PUT que deixam saldo negativo devem retornar 422 SALDO_INSUFICIENTE")
     void deleteEPutDevemImpederSaldoNegativo() throws Exception {
         long entrada = criar(entrada("Salário", "100.00", HOJE));
         long saida = criar(saida("Mercado", "80.00", HOJE));
@@ -147,6 +152,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RN-05: com Clock fixo, 30 dias permite edição e 31 dias retorna 422 LANCAMENTO_FECHADO")
     void limiteDe30DiasPermitidoE31DiasFechado() throws Exception {
         LocalDate limite30 = HOJE.minusDays(30);
         LocalDate limite31 = HOJE.minusDays(31);
@@ -164,16 +170,25 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RN-01 / RN-02: descrição deve ser aparada ao salvar e valor com 3 casas decimais deve retornar 400")
     void trimERn02DevemSerIntegrados() throws Exception {
-        String json = """
+        String jsonValidoComEspacos = """
+                {"descricao":"  Salário mensal  ","valor":100.00,"tipo":"ENTRADA","categoria":"SALARIO","data":"2026-12-06"}
+                """;
+        mvc.perform(post("/api/lancamentos").contentType("application/json").content(jsonValidoComEspacos))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.descricao").value("Salário mensal"));
+
+        String jsonComTresCasas = """
                 {"descricao":"  Salário mensal  ","valor":100.001,"tipo":"ENTRADA","categoria":"SALARIO","data":"2026-12-06"}
                 """;
-        mvc.perform(post("/api/lancamentos").contentType("application/json").content(json))
+        mvc.perform(post("/api/lancamentos").contentType("application/json").content(jsonComTresCasas))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.codigo").value("VALIDACAO"));
     }
 
     @Test
+    @DisplayName("RF-02: filtros combinados por tipo, categoria e período devem ser aplicados sobre massa real")
     void filtrosCombinadosDevemSerAplicadosSobreMassaReal() throws Exception {
         criar(entrada("Salário janeiro", "100.00", LocalDate.of(2026, 1, 15)));
         criar(saida("Mercado janeiro", "20.00", LocalDate.of(2026, 1, 20)));
@@ -191,23 +206,32 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("RF-02 / RN-07: listagem deve paginar e ordenar por data DESC e id DESC em empate")
     void paginacaoOrdenacaoEDesempateDevemSeguirRn07() throws Exception {
-        for (int i = 1; i <= 12; i++) {
-            criar(entrada("Item " + i, "10.00", HOJE.minusDays(i % 3)));
+        for (int i = 1; i <= 10; i++) {
+            criar(entrada("Antigo " + i, "10.00", HOJE.minusDays(i)));
         }
+        criar(entrada("Empate primeiro", "10.00", HOJE));
+        criar(entrada("Empate segundo", "10.00", HOJE));
 
         mvc.perform(get("/api/lancamentos").param("page", "0").param("size", "5"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalElementos").value(12))
                 .andExpect(jsonPath("$.totalPaginas").value(3))
-                .andExpect(jsonPath("$.conteudo", hasSize(5)));
+                .andExpect(jsonPath("$.conteudo", hasSize(5)))
+                .andExpect(jsonPath("$.conteudo[0].descricao").value("Empate segundo"))
+                .andExpect(jsonPath("$.conteudo[1].descricao").value("Empate primeiro"))
+                .andExpect(jsonPath("$.conteudo[2].descricao").value("Antigo 1"));
 
         mvc.perform(get("/api/lancamentos").param("page", "2").param("size", "5"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.conteudo", hasSize(2)));
+                .andExpect(jsonPath("$.conteudo", hasSize(2)))
+                .andExpect(jsonPath("$.conteudo[0].descricao").value("Antigo 9"))
+                .andExpect(jsonPath("$.conteudo[1].descricao").value("Antigo 10"));
     }
 
     @Test
+    @DisplayName("RF-06 / RN-06: resumo deve respeitar apenas período e ignorar tipo, categoria, page e size")
     void resumoFiltradoDeveIgnorarTipoCategoriaPageESize() throws Exception {
         criar(entrada("Janeiro", "100.00", LocalDate.of(2026, 1, 10)));
         criar(saida("Fevereiro", "30.00", LocalDate.of(2026, 2, 10)));
@@ -226,6 +250,7 @@ class LancamentoIntegrationTest {
     }
 
     @Test
+    @DisplayName("Apoio E2E: POST /api/test/reset deve retornar 404 fora do perfil e2e")
     void resetDeveRetornar404ForaDoPerfilE2e() throws Exception {
         mvc.perform(post("/api/test/reset"))
                 .andExpect(status().isNotFound())

@@ -7,4 +7,4 @@ coverage/
 *.iml
 *.log
 .DS_Store
-docs/
+docs/plano-de-testes.tex

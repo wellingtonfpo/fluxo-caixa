@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -26,9 +27,10 @@ class TestSupportResetE2eProfileTest {
     private LancamentoRepository repository;
 
     @Test
+    @DisplayName("Apoio E2E: POST /api/test/reset no perfil e2e deve retornar 204 e apagar todos os lançamentos")
     void resetDeveRetornar204EZerarBase() throws Exception {
         String json = """
-                {"descricao":"Teste","valor":10,"tipo":"ENTRADA","categoria":"SALARIO","data":"2026-12-06"}
+                {"descricao":"Teste","valor":10,"tipo":"ENTRADA","categoria":"SALARIO","data":"2026-01-10"}
                 """;
         mvc.perform(post("/api/lancamentos").contentType("application/json").content(json))
                 .andExpect(status().isCreated());

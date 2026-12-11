@@ -9,12 +9,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import br.edu.ads.fluxocaixa.e2e.BaseE2ETest;
-
 public class DialogoEdicaoPage {
+    private final WebDriver driver;
     private final WebDriverWait esperar;
 
     public DialogoEdicaoPage(WebDriver driver) {
+        this.driver = driver;
         this.esperar = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
@@ -31,12 +31,12 @@ public class DialogoEdicaoPage {
         campo(form, "Valor (R$)").sendKeys(valor);
         new Select(campo(form, "Tipo")).selectByValue(tipo);
         new Select(campo(form, "Categoria")).selectByValue(categoria);
-        BaseE2ETest.preencherData(campo(form, "Data"), data);
+        AcoesFormulario.preencherData(driver, campo(form, "Data"), data);
         form.findElement(By.xpath(".//button[@type='submit']")).click();
     }
 
     private WebElement campo(WebElement form, String textoDoLabel) {
         WebElement label = form.findElement(By.xpath(".//label[normalize-space()='" + textoDoLabel + "']"));
-        return form.findElement(By.cssSelector("[id='" + label.getAttribute("for") + "']"));
+        return form.findElement(By.cssSelector("[id='" + label.getDomAttribute("for") + "']"));
     }
 }
